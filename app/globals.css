@@ -22,6 +22,8 @@ html { scroll-behavior: smooth; }
 }
 
 body {
+  /* Respiro da faixa de promoções (components/site-novo/FaixaPromo.tsx). */
+  padding-top: var(--faixa, 0px);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -275,3 +277,7 @@ h3 { font-family: var(--font-quanta), system-ui, sans-serif; font-weight: 600; }
     backdrop-filter: blur(20px) saturate(140%);
   }
 }
+
+/* Site novo: o menu é fixo, então o corpo começa abaixo dele. */
+main.sn { padding-top: 72px; }
+@media (min-width: 1024px) { main.sn { padding-top: 76px; } }

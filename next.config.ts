@@ -67,6 +67,53 @@ const MOVED: [from: string, to: string][] = [
   ['/servicos/sob-demanda',       '/servicos'],
 ]
 
+/* ── Site novo (dez/2026) ─────────────────────────────────────────────────
+   O catálogo de serviços virou quatro produtos com página própria. Cada rota
+   que saiu aponta para o produto que herdou o assunto. Os destinos antigos
+   da lista MOVED passam pelo mesmo mapa, para nenhum redirect virar dois
+   saltos.                                                                   */
+const PRODUTO: Record<string, string> = {
+  '/servicos':                       '',
+  '/servicos/branding':              '/setup-de-abertura',
+  '/servicos/identidade-visual':     '/setup-de-abertura',
+  '/servicos/branding-completo':     '/setup-de-abertura',
+  '/servicos/setup':                 '/setup-de-abertura',
+  '/servicos/web-design':            '/sites',
+  '/servicos/landing-page':          '/sites',
+  '/servicos/website-institucional': '/sites',
+  '/servicos/automatizacoes':        '/sites',
+  '/servicos/automacoes':            '/sites',
+  '/servicos/crm':                   '/sites',
+  '/servicos/social-media':          '/conteudo',
+  '/servicos/producao-conteudo':     '/conteudo',
+  '/servicos/fotografia':            '/conteudo',
+  '/servicos/captacao-video':        '/conteudo',
+  '/servicos/pecas-animadas':        '/conteudo',
+  '/servicos/cobertura-de-evento':   '/conteudo',
+  '/servicos/edicao-video':          '/conteudo',
+  '/servicos/performance-ads':       '/estrategia-90-dias',
+  '/servicos/gestao-de-trafego':     '/estrategia-90-dias',
+}
+const final = (to: string) => (to in PRODUTO ? PRODUTO[to] : to)
+
+const SAIRAM: [from: string, to: string][] = [
+  ...Object.entries(PRODUTO),
+  ['/consultoria/obrigado',          '/estrategia-90-dias'],
+  ['/consultoria',                   '/estrategia-90-dias'],
+  ['/plano-de-acao',                 '/estrategia-90-dias'],
+  ['/carreiras',                     ''],
+  ['/sobre',                         ''],
+  // Cases que saíram do portfólio novo.
+  ['/portfolio/barraca-do-kite',     '/portfolio'],
+  ['/portfolio/terra-ventos',        '/portfolio'],
+  ['/portfolio/la-duna-beach-club',  '/portfolio'],
+]
+
+const TODOS: [string, string][] = [
+  ...MOVED.map(([f, t]) => [f, final(t)] as [string, string]),
+  ...SAIRAM.filter(([f]) => !MOVED.some(([m]) => m === f)),
+]
+
 const nextConfig: NextConfig = {
   /**
    * Quem recebe a metadata dentro do <head>, de forma bloqueante.
@@ -100,7 +147,7 @@ const nextConfig: NextConfig = {
   htmlLimitedBots: /Googlebot|bingbot|Applebot|DuckDuckBot|Twitterbot|facebookexternalhit|LinkedInBot|Slackbot|WhatsApp|Discordbot|TelegramBot/i,
 
   async redirects() {
-    return MOVED.flatMap(([from, to]) => [
+    return TODOS.flatMap(([from, to]) => [
       {
         source: `/:locale(${LOCALES})${from}`,
         destination: `/:locale${to}`,
@@ -115,6 +162,10 @@ const nextConfig: NextConfig = {
         // que preserva o método HTTP. Para página é 301 que se espera.
         statusCode: 301,
       },
+    ]).concat([
+      // Qualquer outro serviço antigo, inclusive os que nunca entraram na lista.
+      { source: `/:locale(${LOCALES})/servicos/:rest*`, destination: '/:locale', statusCode: 301 },
+      { source: '/servicos/:rest*', destination: '/pt', statusCode: 301 },
     ])
   },
 }

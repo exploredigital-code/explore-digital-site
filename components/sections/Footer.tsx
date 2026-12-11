@@ -20,22 +20,18 @@ export function Footer() {
   const isHome = pathname === `/${localePrefix}` || pathname === `/${localePrefix}/`
   const homeHref = (anchor: string) => (isHome ? anchor : `/${localePrefix}${anchor}`)
 
-  // Etapa 1: as soluções apontam para as páginas atuais do assunto, como no
-  // menu. Os destinos trocam quando as páginas de produto existirem.
   const solucoes = [
-    { href: `/${localePrefix}/servicos/captacao-video`, label: nav('conteudo') },
-    { href: `/${localePrefix}/servicos/web-design`,     label: nav('sites') },
-    { href: `/${localePrefix}/servicos`,                label: nav('estrategia') },
-    { href: `/${localePrefix}/servicos#setup`,          label: nav('setup') },
+    { href: `/${localePrefix}/conteudo`, label: nav('conteudo') },
+    { href: `/${localePrefix}/sites`,     label: nav('sites') },
+    { href: `/${localePrefix}/estrategia-90-dias`,       label: nav('estrategia') },
+    { href: `/${localePrefix}/setup-de-abertura`,          label: nav('setup') },
   ]
 
   // "Sobre" e "Blog" saíram do menu e ficam aqui.
   const links = [
     { href: `/${localePrefix}/portfolio`, label: nav('portfolio') },
-    { href: `/${localePrefix}/sobre`,     label: nav('about') },
+    { href: `/${localePrefix}#sobre`,     label: nav('about') },
     { href: `/${localePrefix}/blog`,      label: nav('blog') },
-    { href: `/${localePrefix}/carreiras`, label: nav('work') },
-    { href: homeHref('#contact'),         label: nav('contact') },
   ]
 
   const coluna = (titulo: string, itens: { href: string; label: string }[]) => (

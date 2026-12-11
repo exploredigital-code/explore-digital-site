@@ -9,17 +9,14 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/Button'
 import { LOCALES } from '@/lib/site'
+import { FaixaPromo } from '@/components/site-novo/FaixaPromo'
 
 const WA = 'https://wa.me/+5585991043067?text='
 
 /**
  * Menu do site novo (etapa 1).
  *
- * Os quatro produtos ganham página própria na etapa 3. Até lá, cada item
- * aponta para a página atual que trata do assunto, para nenhum link do menu
- * cair em 404. Trocar só o `href` quando as páginas novas existirem.
- *
- * "Sobre", "Blog" e "Carreiras" saíram do menu e vivem no rodapé.
+ * Os quatro produtos e o portfólio. "Sobre" e "Blog" vivem no rodapé.
  */
 export function Navbar() {
   const t = useTranslations('nav')
@@ -55,17 +52,14 @@ export function Navbar() {
   }, [menuOpen])
 
   const navLinks = [
-    { href: `/${locale}/servicos/captacao-video`, label: t('conteudo') },
-    { href: `/${locale}/servicos/web-design`,     label: t('sites') },
-    { href: `/${locale}/servicos`,                label: t('estrategia') },
-    { href: `/${locale}/servicos#setup`,          label: t('setup') },
+    { href: `/${locale}/conteudo`, label: t('conteudo') },
+    { href: `/${locale}/sites`,     label: t('sites') },
+    { href: `/${locale}/estrategia-90-dias`,       label: t('estrategia') },
+    { href: `/${locale}/setup-de-abertura`,          label: t('setup') },
     { href: `/${locale}/portfolio`,               label: t('portfolio') },
   ]
 
-  const isActive = (href: string) => {
-    const base = href.split('#')[0]
-    return base !== `/${locale}/servicos` && pathname.startsWith(base)
-  }
+  const isActive = (href: string) => pathname.startsWith(href)
 
   const waHref = WA + encodeURIComponent(t('wa_msg'))
 
@@ -102,9 +96,11 @@ export function Navbar() {
 
   return (
     <>
+      <div className="fixed top-0 left-0 right-0 z-50">
+      <FaixaPromo />
       <nav
         className={cn(
-          'fixed top-0 left-0 right-0 z-50 transition-colors duration-300',
+          'relative transition-colors duration-300',
           'flex items-center justify-between gap-3 px-4 sm:px-6 lg:px-14 h-[72px] lg:h-[76px]',
           scrolled || menuOpen ? 'glass-bar' : 'bg-transparent'
         )}
@@ -152,6 +148,7 @@ export function Navbar() {
           </button>
         </div>
       </nav>
+      </div>
 
       <AnimatePresence>
         {menuOpen && (

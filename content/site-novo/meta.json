@@ -1,0 +1,32 @@
+{
+  "home": {
+    "pt": ["Explore Digital · Site, vídeo e automação para negócio local", "Seja encontrado, seja escolhido e venda direto. Sites, pacote de vídeos, estratégia de 90 dias e setup de abertura, com preço fechado e até 10x sem juros."],
+    "en": ["Explore Digital · Websites, video and automation for local businesses", "Get found, get chosen and sell direct. Websites, a video package, a 90-day strategy and an opening setup, with fixed prices and up to 10 interest-free installments."],
+    "es": ["Explore Digital · Sitios, video y automatización para negocios locales", "Que te encuentren, que te elijan y vende directo. Sitios, paquete de videos, estrategia de 90 días y setup de apertura, con precio cerrado y hasta 10 cuotas sin interés."]
+  },
+  "conteudo": {
+    "pt": ["Conteúdo: pacote de 4 vídeos por R$ 970 · Explore Digital", "Roteiro, captação no seu negócio, edição e entrega de quatro vídeos verticais. Sem contrato. Veja as datas de captação na sua cidade."],
+    "en": ["Content: 4-video package for R$ 970 · Explore Digital", "Script, on-site filming, editing and delivery of four vertical videos. No contract. See the filming dates in your city."],
+    "es": ["Contenido: paquete de 4 videos por R$ 970 · Explore Digital", "Guion, grabación en tu negocio, edición y entrega de cuatro videos verticales. Sin contrato. Mira las fechas de grabación en tu ciudad."]
+  },
+  "sites": {
+    "pt": ["Landing page e site completo · Explore Digital", "Landing page em até 10 dias ou site completo com reserva direta em até 30. A partir de 10x R$ 117 sem juros, com o primeiro ano no ar incluso."],
+    "en": ["Landing page and full website · Explore Digital", "A landing page in up to 10 days or a full website with direct booking in up to 30. From 10x R$ 117 interest-free, with the first year of hosting included."],
+    "es": ["Landing page y sitio completo · Explore Digital", "Landing page en hasta 10 días o sitio completo con reserva directa en hasta 30. Desde 10 cuotas de R$ 117 sin interés, con el primer año en línea incluido."]
+  },
+  "estrategia-90-dias": {
+    "pt": ["Estratégia 90 dias · Explore Digital", "Diagnóstico de 8 frentes, plano escrito e três meses de acompanhamento para descobrir o que funciona no seu negócio. 10x R$ 267 sem juros."],
+    "en": ["90-day strategy · Explore Digital", "An 8-area diagnosis, a written plan and three months of follow-up to find out what works for your business. 10x R$ 267 interest-free."],
+    "es": ["Estrategia 90 días · Explore Digital", "Diagnóstico de 8 frentes, plan por escrito y tres meses de acompañamiento para descubrir qué funciona en tu negocio. 10 cuotas de R$ 267 sin interés."]
+  },
+  "setup-de-abertura": {
+    "pt": ["Setup de abertura · Explore Digital", "Site, Instagram, vídeos, Google e plano de lançamento prontos em até 30 dias, antes de abrir as portas. A partir de R$ 8.000 em até 10x."],
+    "en": ["Opening setup · Explore Digital", "Website, Instagram, videos, Google and launch plan ready in up to 30 days, before you open your doors. From R$ 8,000 in up to 10 installments."],
+    "es": ["Setup de apertura · Explore Digital", "Sitio, Instagram, videos, Google y plan de lanzamiento listos en hasta 30 días, antes de abrir las puertas. Desde R$ 8.000 en hasta 10 cuotas."]
+  },
+  "portfolio": {
+    "pt": ["Portfólio · Explore Digital", "Pousadas, hostels, beach clubs e escolas de kite. Sites que fizemos e perfis que cuidamos, com números e funções de cada projeto."],
+    "en": ["Portfolio · Explore Digital", "Guesthouses, hostels, beach clubs and kite schools. Websites we built and profiles we manage, with the numbers and features of each project."],
+    "es": ["Portafolio · Explore Digital", "Posadas, hostels, beach clubs y escuelas de kite. Sitios que hicimos y perfiles que cuidamos, con números y funciones de cada proyecto."]
+  }
+}

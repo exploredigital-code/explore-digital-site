@@ -44,7 +44,7 @@ export function BioView() {
 
   const hrefFor = (key: string) => {
     switch (key) {
-      case 'auditoria': return comOrigem(`/${locale}/consultoria`)
+      case 'solucoes': return comOrigem(`/${locale}`) + '#etapas'
       case 'portfolio': return comOrigem(`/${locale}/portfolio`)
       case 'whatsapp': return WA_BASE + encodeURIComponent(t('wa_message_reserva', { month }))
       default: return comOrigem(`/${locale}`)

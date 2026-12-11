@@ -1,0 +1,66 @@
+[
+ {
+  "pagina": "home",
+  "titulo": "Explore Digital, home v4"
+ },
+ {
+  "pagina": "conteudo",
+  "titulo": "Conteúdo, Explore Digital"
+ },
+ {
+  "pagina": "sites",
+  "titulo": "Sites, Explore Digital"
+ },
+ {
+  "pagina": "estrategia-90-dias",
+  "titulo": "Estratégia 90 dias, Explore Digital"
+ },
+ {
+  "pagina": "setup-de-abertura",
+  "titulo": "Setup de abertura, Explore Digital"
+ },
+ {
+  "pagina": "portfolio",
+  "titulo": "Portfólio, Explore Digital"
+ },
+ {
+  "pagina": "portfolio-no-worries",
+  "titulo": "No Worries · Explore Digital",
+  "descricao": "Hostel no centro de Pipa para surfistas, aventureiros e nômades digitais. Site com reserva, páginas de quartos e um guia de Pipa que atrai visita pelo Google."
+ },
+ {
+  "pagina": "portfolio-explore-trips",
+  "titulo": "Explore Trips · Explore Digital",
+  "descricao": "Comunidade de viagens em grupo. Criamos a marca, o site em três idiomas e as redes sociais, e fazemos a gestão da marca."
+ },
+ {
+  "pagina": "portfolio-bate-vento",
+  "titulo": "Bate Vento · Explore Digital",
+  "descricao": "Pousada na Ilha do Guajirú para quem vive de vento. Site institucional com busca de disponibilidade, quartos e guia da região."
+ },
+ {
+  "pagina": "portfolio-looping",
+  "titulo": "Looping · Explore Digital",
+  "descricao": "Escola de kite com duas bases. Site em 3 idiomas com escolha da base, cursos, downwinds e reserva pelo WhatsApp."
+ },
+ {
+  "pagina": "portfolio-tripz-kite-club",
+  "titulo": "Tripz Kite Club · Explore Digital",
+  "descricao": "Site institucional otimizado para busca e conversão, com cursos, calendário de kitetrips e reserva."
+ },
+ {
+  "pagina": "portfolio-cabare-du-vento",
+  "titulo": "Cabaré du Vento · Explore Digital",
+  "descricao": "Estratégia de conteúdo e campanhas de Meta Ads que levaram a marca ao público nacional e internacional."
+ },
+ {
+  "pagina": "portfolio-maresias-do-leme",
+  "titulo": "Maresias do Leme · Explore Digital",
+  "descricao": "Vídeos dinâmicos que constroem comunidade e vendem. Hoje o hostel tem fila de espera na alta temporada."
+ },
+ {
+  "pagina": "portfolio-villa-conduru",
+  "titulo": "Villa Conduru · Explore Digital",
+  "descricao": "Conteúdo e Meta Ads que colocaram a marca no radar do público de kitesurf."
+ }
+]

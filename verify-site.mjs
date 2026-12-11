@@ -91,8 +91,8 @@ async function capture(page, name) {
   await page.goto(`${BASE}/portfolio`, { waitUntil: 'load' });
   await capture(page, 'mobile-portfolio-page');
 
-  // Navigate to about page
-  await page.goto(`${BASE}/sobre`, { waitUntil: 'load' });
+  // "Sobre" virou seção da home no site novo
+  await page.goto(`${BASE}#sobre`, { waitUntil: 'load' });
   await capture(page, 'mobile-about-page');
 
   console.log('Mobile console errors:', errors.length ? errors : 'none');

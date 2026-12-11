@@ -1,3 +1,4 @@
+import { Inter } from 'next/font/google'
 import localFont from 'next/font/local'
 
 /**
@@ -38,3 +39,9 @@ export const quanta = localFont({
   variable: '--font-quanta',
   display: 'swap',
 })
+
+/**
+ * Inter — fonte provisória do site novo (páginas em `.sn`), igual ao
+ * rascunho aprovado. Quando a fonte nova chegar, troca só aqui.
+ */
+export const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
