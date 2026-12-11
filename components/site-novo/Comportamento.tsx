@@ -6,10 +6,10 @@ import { useLocale } from 'next-intl'
 
 const WA = 'https://wa.me/+5585991043067?text='
 
-const TXT: Record<string, { pedido: string; cidade: string; mes: string; nome: string; whats: string; enviado: string; banner: string; reel: string }> = {
-  pt: { pedido: 'Oi! Quero verificar disponibilidade para o pacote de 4 vídeos.', cidade: 'Cidade', mes: 'Mês', nome: 'Nome', whats: 'WhatsApp', enviado: 'Abrindo o WhatsApp', banner: 'Banner', reel: 'Reel' },
-  en: { pedido: 'Hi! I want to check availability for the 4-video package.', cidade: 'City', mes: 'Month', nome: 'Name', whats: 'WhatsApp', enviado: 'Opening WhatsApp', banner: 'Banner', reel: 'Reel' },
-  es: { pedido: '¡Hola! Quiero consultar disponibilidad para el paquete de 4 videos.', cidade: 'Ciudad', mes: 'Mes', nome: 'Nombre', whats: 'WhatsApp', enviado: 'Abriendo WhatsApp', banner: 'Banner', reel: 'Reel' },
+const TXT: Record<string, { pedido: string; cidade: string; mes: string; nome: string; whats: string; enviado: string; banner: string; reel: string; lista_ok: string; lista_erro: string; lista_wa: string }> = {
+  pt: { pedido: 'Oi! Quero verificar disponibilidade para o pacote de 4 vídeos.', cidade: 'Cidade', mes: 'Mês', nome: 'Nome', whats: 'WhatsApp', enviado: 'Abrindo o WhatsApp', banner: 'Banner', reel: 'Reel', lista_ok: 'Pronto! O calendário chega no seu e-mail.', lista_erro: 'Não deu certo agora. Tente de novo em instantes.', lista_wa: 'Oi! Quero receber o Calendário do turismo 2027.' },
+  en: { pedido: 'Hi! I want to check availability for the 4-video package.', cidade: 'City', mes: 'Month', nome: 'Name', whats: 'WhatsApp', enviado: 'Opening WhatsApp', banner: 'Banner', reel: 'Reel', lista_ok: 'Done! The calendar is on its way to your inbox.', lista_erro: 'That did not work. Please try again in a moment.', lista_wa: 'Hi! I would like to get the 2027 Tourism Calendar.' },
+  es: { pedido: '¡Hola! Quiero consultar disponibilidad para el paquete de 4 videos.', cidade: 'Ciudad', mes: 'Mes', nome: 'Nombre', whats: 'WhatsApp', enviado: 'Abriendo WhatsApp', banner: 'Banner', reel: 'Reel', lista_ok: '¡Listo! El calendario llega a tu correo.', lista_erro: 'No funcionó ahora. Inténtalo de nuevo en un momento.', lista_wa: '¡Hola! Quiero recibir el Calendario del turismo 2027.' },
 }
 
 /**
@@ -153,6 +153,71 @@ export function Comportamento() {
         tr.removeEventListener('scroll', atualizar)
         window.removeEventListener('resize', atualizar)
       })
+    }
+
+    // Cases de site: o mockup abre o site inteiro numa tela grande para rolar
+    const dlg = raiz.querySelector<HTMLDialogElement>('#viewer')
+    if (dlg) {
+      const img = dlg.querySelector<HTMLImageElement>('img')
+      const frame = dlg.querySelector<HTMLElement>('.vframe')
+      const scroll = dlg.querySelector<HTMLElement>('.vscroll')
+      const botoes = Array.from(dlg.querySelectorAll<HTMLButtonElement>('[data-modo]'))
+      const modo = (m: string) => {
+        if (img) img.src = img.dataset[m] || ''
+        frame?.classList.toggle('d', m === 'd')
+        frame?.classList.toggle('m', m === 'm')
+        botoes.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.modo === m)))
+        if (scroll) scroll.scrollTop = 0
+      }
+      const abrir = () => {
+        modo(matchMedia('(max-width: 700px)').matches ? 'm' : 'd')
+        dlg.showModal()
+        scroll?.focus()
+      }
+      const teclado = (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir() } }
+      const fechar = () => dlg.close()
+      const fora = (e: MouseEvent) => { if (e.target === dlg) dlg.close() }
+      const gatilhos = Array.from(raiz.querySelectorAll<HTMLElement>('[data-viewer]'))
+      const porModo = botoes.map(b => { const f = () => modo(b.dataset.modo || 'd'); b.addEventListener('click', f); return [b, f] as const })
+      gatilhos.forEach(g => { g.addEventListener('click', abrir); g.addEventListener('keydown', teclado) })
+      const fecha = dlg.querySelector<HTMLButtonElement>('.vclose')
+      fecha?.addEventListener('click', fechar)
+      dlg.addEventListener('click', fora)
+      limpar.push(() => {
+        gatilhos.forEach(g => { g.removeEventListener('click', abrir); g.removeEventListener('keydown', teclado) })
+        porModo.forEach(([b, f]) => b.removeEventListener('click', f))
+        fecha?.removeEventListener('click', fechar)
+        dlg.removeEventListener('click', fora)
+        if (dlg.open) dlg.close()
+      })
+    }
+
+    // Isca: e-mail vai para a lista (rota /api/lista)
+    const isca = raiz.querySelector<HTMLFormElement>('#isca')
+    if (isca) {
+      const aviso = isca.querySelector<HTMLElement>('.isca-ok')
+      const enviar = async (e: SubmitEvent) => {
+        e.preventDefault()
+        const btn = isca.querySelector<HTMLButtonElement>('button')
+        if (btn) btn.disabled = true
+        try {
+          const r = await fetch('/api/lista', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...Object.fromEntries(new FormData(isca)), idioma: locale }) })
+          if (r.status === 503) {
+            // lista ainda não configurada: segue pelo WhatsApp
+            window.open(WA + encodeURIComponent(t.lista_wa), '_blank', 'noopener')
+            return
+          }
+          if (!r.ok) throw new Error(String(r.status))
+          isca.reset()
+          if (aviso) aviso.textContent = t.lista_ok
+        } catch {
+          if (aviso) aviso.textContent = t.lista_erro
+        } finally {
+          if (btn) btn.disabled = false
+        }
+      }
+      isca.addEventListener('submit', enviar)
+      limpar.push(() => isca.removeEventListener('submit', enviar))
     }
 
     return () => limpar.forEach(fn => fn())

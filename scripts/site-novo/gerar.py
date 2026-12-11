@@ -83,16 +83,22 @@ def offer(name, pt, rows, price, pay, btn, href, hl=False, solo=False, more=None
     cls = 'offer glass rv' + (' hl' if hl else '') + (' solo' if solo else '')
     return f'<article class="{cls}"><h3 style="font-size:clamp(24px,2.4vw,30px)">{name}</h3><p class="pt">{pt}</p><ul>{lis}</ul><div class="foot"><div class="price">{price}</div><div class="pay">{pay}</div><a class="btn wide" href="{href}">{btn}</a>{m}</div></article>'
 
+def offer_home(name, pt, rows, price, pay, btn, href, hl=False, solo=False, more=None):
+    # home sem preço: o valor aparece só na página do produto
+    lis = ''.join(f'<li>{a}<b>{b}</b></li>' for a,b in rows)
+    cls = 'offer glass rv' + (' hl' if hl else '')
+    dest = more[1] if more else href
+    return f'<article class="{cls}"><h3 style="font-size:clamp(24px,2.4vw,30px)">{name}</h3><p class="pt">{pt}</p><ul>{lis}</ul><div class="foot"><a class="btn wide" href="{dest}">Ver preço e detalhes</a></div></article>'
+
 def faq(items):
     return '<div class="faq">' + ''.join(f'<details class="q"{" open" if i==0 else ""}><summary>{q}</summary><p>{a}</p></details>' for i,(q,a) in enumerate(items)) + '</div>'
 
-DATES = [('Taíba, CE','15 jan','2 vagas'),('Cumbuco, CE','22 jan','3 vagas'),('Florianópolis, SC','29 jan','3 vagas'),
-         ('Capão da Canoa, RS','5 fev','3 vagas'),('Porto Alegre, RS','12 fev','3 vagas'),('São Paulo, SP','19 fev','3 vagas')]
-def book():
-    dl = ''.join(f'<div><span>{c}</span><small>{d} · {v}</small></div>' for c,d,v in DATES)
-    opts = ''.join(f'<option>{c}</option>' for c,_,_ in DATES) + '<option>Outra cidade</option>'
+DATES = [('Pipa, RN','Aberto para captação'),('Cumbuco, CE','Aberto para captação'),('Taíba, CE','Aberto para captação'),('Capão da Canoa, RS','Aberto para captação'),('Porto Alegre, RS','Aberto para captação')]
+def book(home=False):
+    dl = ''.join(f'<div><span>{c}</span><small>{d}</small></div>' for c,d in DATES)
+    opts = ''.join(f'<option>{c}</option>' for c,_ in DATES) + '<option>Outra cidade</option>'
     return f'''<div class="book">
-  <div class="glass rv"><h3>Próximas datas de captação</h3><p class="note" style="margin:6px 0 14px">Gravamos até 3 negócios por cidade em cada data. É isso que mantém o preço em R$ 970.</p>
+  <div class="glass rv"><h3>Destinos abertos para captação</h3><p class="note" style="margin:6px 0 14px">Gravamos até 3 negócios por cidade em cada data. {'É isso que deixa o pacote acessível.' if home else 'É isso que mantém o preço em R$ 970.'}</p>
     <div class="dl">{dl}<div><span>Sua cidade não está aqui?</span><small>Peça uma data</small></div></div></div>
   <form class="glass rv" id="f"><h3>Verificar disponibilidade</h3>
     <label>Cidade<select name="c">{opts}</select></label>
@@ -179,15 +185,15 @@ home = f'''
   <div class="slides" id="slides">
     <section class="slide s-brand"><div class="wrap sl"><div><span class="eb">Explore Digital</span><h2 class="bh">Seja encontrado.<br><span class="l">Seja escolhido.</span><br>Venda direto.</h2><p class="lead">Site, vídeo e automação para negócio local. Feitos por quem já esteve atrás do balcão.</p><div class="ctas"><a class="btn" href="#contato">Falar com a Explore</a><a class="more" href="#etapas">Ver soluções</a></div></div>
       <div class="sp"><div class="pic"><img src="assets/hero.jpg" alt="" style="object-position:center 60%"></div><div class="float glass f1">{ic('globe')}<span><b>suapousada.com.br no ar</b><small>Aparecendo no Google</small></span></div><div class="float glass f2">{ic('chat')}<span><b>Nova mensagem</b><small>"Tem vaga para 12 de fevereiro?"</small></span></div></div></div></section>
-    <section class="slide"><div class="wrap sl"><div><span class="eb">Conteúdo</span><h2 class="bh">Quatro vídeos.<br><span class="l">Um dia de gravação.</span></h2><p class="lead">Roteiro, captação no seu negócio, edição e entrega. Sem contrato.</p><div class="bp"><b>R$ 970</b>50% na marcação, 50% na entrega</div><div class="ctas"><a class="btn" href="conteudo.html#datas">Ver datas</a><a class="more" href="conteudo.html">Saiba mais</a></div></div>
+    <section class="slide"><div class="wrap sl"><div><span class="eb">Conteúdo</span><h2 class="bh">Quatro vídeos.<br><span class="l">Um dia de gravação.</span></h2><p class="lead">Roteiro, captação no seu negócio, edição e entrega. Sem contrato.</p><div class="bp"><b>1 dia</b>de captação, 4 vídeos prontos</div><div class="ctas"><a class="btn" href="conteudo.html#datas">Ver destinos</a><a class="more" href="conteudo.html">Saiba mais</a></div></div>
       {reels4('sp reels4')}</div></section>
-    <section class="slide"><div class="wrap sl"><div><span class="eb">Sites</span><h2 class="bh">Um site que vende<br><span class="l">enquanto você atende.</span></h2><p class="lead">Landing page em 10 dias ou site completo com reserva direta em 30.</p><div class="bp"><b>10x R$ 117</b>landing page, sem juros</div><div class="ctas"><a class="btn" href="sites.html">Ver sites</a><a class="more" href="portfolio.html#p-sites">Ver portfólio</a></div></div>
+    <section class="slide"><div class="wrap sl"><div><span class="eb">Sites</span><h2 class="bh">Um site que vende<br><span class="l">enquanto você atende.</span></h2><p class="lead">Landing page em 10 dias ou site completo com reserva direta em 30.</p><div class="bp"><b>10 dias</b>para a landing page ficar no ar</div><div class="ctas"><a class="btn" href="sites.html">Ver sites</a><a class="more" href="portfolio.html#p-sites">Ver portfólio</a></div></div>
       <div class="sp"><div class="devices mini"><div class="laptop"><div class="lbar"><i></i><i></i><i></i></div><div class="screen" style="background-image:url(assets/cases/batevento-d.jpg)"></div></div><div class="phone"><div class="screen" style="background-image:url(assets/cases/batevento-m.jpg)"></div></div></div></div></div></section>
-    <section class="slide"><div class="wrap sl"><div><span class="eb">Estratégia 90 dias</span><h2 class="bh">Pare de testar.<br><span class="l">Saiba o que funciona.</span></h2><p class="lead">Diagnóstico de 8 frentes, plano escrito e três meses de acompanhamento.</p><div class="bp"><b>10x R$ 267</b>sem juros</div><div class="ctas"><a class="btn" href="estrategia-90-dias.html">Ver estratégia</a></div></div>
+    <section class="slide"><div class="wrap sl"><div><span class="eb">Estratégia 90 dias</span><h2 class="bh">Pare de testar.<br><span class="l">Saiba o que funciona.</span></h2><p class="lead">Diagnóstico de 8 frentes, plano escrito e três meses de acompanhamento.</p><div class="bp"><b>8 frentes</b>analisadas no diagnóstico</div><div class="ctas"><a class="btn" href="estrategia-90-dias.html">Ver estratégia</a></div></div>
       <div class="sp"><div class="pic"><img src="assets/tripzkite.jpg" alt=""></div><div class="float glass f1">{ic('chart')}<span><b>Plano dos 90 dias</b><small>Entregue no mês 1</small></span></div></div></div></section>
-    <section class="slide"><div class="wrap sl"><div><span class="eb">Setup de abertura</span><h2 class="bh">Vai abrir?<br><span class="l">Abra pronto.</span></h2><p class="lead">Site, Instagram, vídeos, Google e plano de lançamento em até 30 dias.</p><div class="bp"><b>10x R$ 800</b>a partir de, sem juros</div><div class="ctas"><a class="btn" href="setup-de-abertura.html">Ver o setup</a></div></div>
-      <div class="sp"><div class="pic"><img src="assets/laduna.jpg" alt=""></div><div class="float glass f2">{ic('key')}<span><b>Abertura em 30 dias</b><small>Tudo pronto antes do primeiro cliente</small></span></div></div></div></section>
-    <section class="slide"><div class="wrap sl"><div><span class="eb">Conhecimento</span><h2 class="bh">Prefere fazer<br><span class="l">você mesmo?</span></h2><p class="lead">Templates, guias e roteiros com o que aplicamos nos clientes.</p><div class="bp"><b>R$ 47</b>a partir de</div><div class="ctas"><a class="btn" href="#cursos">Ver materiais</a></div></div>
+    <section class="slide"><div class="wrap sl"><div><span class="eb">Setup de abertura</span><h2 class="bh">Vai abrir?<br><span class="l">Abra pronto.</span></h2><p class="lead">Site, Instagram, vídeos, Google e plano de lançamento em até 60 dias.</p><div class="bp"><b>60 dias</b>do zero ao lançamento</div><div class="ctas"><a class="btn" href="setup-de-abertura.html">Ver o setup</a></div></div>
+      <div class="sp"><div class="pic"><img src="assets/laduna.jpg" alt=""></div><div class="float glass f2">{ic('key')}<span><b>Abertura em 60 dias</b><small>Tudo pronto antes do primeiro cliente</small></span></div></div></div></section>
+    <section class="slide"><div class="wrap sl"><div><span class="eb">Conhecimento</span><h2 class="bh">Prefere fazer<br><span class="l">você mesmo?</span></h2><p class="lead">Templates, guias e roteiros com o que aplicamos nos clientes.</p><div class="bp"><b>4 materiais</b>em preparação</div><div class="ctas"><a class="btn" href="#cursos">Ver materiais</a></div></div>
       <div class="sp"><div class="pic"><img src="assets/maresiasdoleme.jpg" alt=""></div></div></div></section>
   </div>
   <div class="wrap bctl"><button class="arr" id="prev" aria-label="Anterior">‹</button><div class="dots" id="dots"></div><button class="arr" id="next" aria-label="Próximo">›</button></div>
@@ -197,34 +203,34 @@ home = f'''
   <div class="c rv"><span class="eb">Soluções</span><h2>Três momentos decidem<br>se o cliente compra de você.</h2><p class="lead">A gente cuida dos três. Cada um é um projeto com escopo, preço e data de entrega.</p></div>
   <div class="steps">
     <article class="step glass rv"><span class="n">1 · Encontrado</span><h3>Aparecer quando procuram.</h3><p>Quem busca no Google ou no Instagram precisa achar você antes do concorrente.</p>
-      <div class="prod"><a href="sites.html">Landing page<span>10x R$ 117</span></a><a href="sites.html">Site completo<span>10x R$ 287</span></a></div></article>
+      <div class="prod"><a href="sites.html">Landing page<span>10 dias</span></a><a href="sites.html">Site completo<span>30 dias</span></a></div></article>
     <article class="step glass rv"><span class="n">2 · Escolhido</span><h3>Convencer em segundos.</h3><p>Quem chega no seu perfil decide pelo que vê. Vídeo bom mostra o que foto e texto não mostram.</p>
-      <div class="prod"><a href="conteudo.html">Pacote 4 vídeos<span>R$ 970</span></a><a href="estrategia-90-dias.html">Estratégia 90 dias<span>10x R$ 267</span></a></div></article>
+      <div class="prod"><a href="conteudo.html">Pacote 4 vídeos<span>1 dia de captação</span></a><a href="estrategia-90-dias.html">Estratégia 90 dias<span>3 meses</span></a></div></article>
     <article class="step glass rv"><span class="n">3 · Venda direto</span><h3>Comprar sem atrito.</h3><p>Reserva, pagamento e WhatsApp ligados ao site. Sem comissão de plataforma, sem cliente perdido no caminho.</p>
-      <div class="prod"><a href="sites.html">Integrações no site<span>inclusas</span></a><a href="setup-de-abertura.html">Setup de abertura<span>10x R$ 800</span></a></div></article>
+      <div class="prod"><a href="sites.html">Integrações no site<span>inclusas</span></a><a href="setup-de-abertura.html">Setup de abertura<span>60 dias</span></a></div></article>
   </div></div></section>
 
 <section class="sec dark" id="videos"><div class="orb" style="width:600px;height:600px;background:var(--medio);right:-200px;top:-100px;opacity:.6"></div><div class="wrap">
-  <div class="vid"><div class="rv"><span class="eb">Conteúdo · 4 vídeos por R$ 970</span><h2>Um dia de gravação.<br>Quatro vídeos que vendem o seu lugar.</h2>
+  <div class="vid"><div class="rv"><span class="eb">Conteúdo · Pacote 4 vídeos</span><h2>Um dia de gravação.<br>Quatro vídeos que vendem o seu lugar.</h2>
       <p class="lead">Roteiro antes, captação no seu negócio, edição e entrega pronta para postar. Sem contrato. Se gostar, repete no mês seguinte.</p>
       <div class="specs"><div class="glass"><b>4</b><span>vídeos verticais editados</span></div><div class="glass"><b>1</b><span>dia de captação</span></div><div class="glass"><b>4</b><span>roteiros aprovados antes</span></div><div class="glass"><b>0</b><span>mensalidade</span></div></div>
-      <div class="ctas" style="justify-content:flex-start"><a class="btn" href="conteudo.html#datas">Ver datas</a><a class="more" href="conteudo.html">Conhecer o pacote</a></div></div>
+      <div class="ctas" style="justify-content:flex-start"><a class="btn" href="conteudo.html#datas">Ver destinos</a><a class="more" href="conteudo.html">Conhecer o pacote</a></div></div>
     {reels4('reels q4 rv')}</div>
-  {book()}
+  {book(home=True)}
 </div></section>
 
 <section class="sec light" id="sites"><div class="orb" style="width:520px;height:520px;background:var(--luz);right:-180px;top:-80px"></div><div class="wrap">
   <div class="c rv"><span class="eb">Sites</span><h2>Um site que vende<br>enquanto você atende.</h2><p class="lead">Reserva, WhatsApp e pagamento ligados desde o primeiro dia. Primeiro ano de hospedagem incluso.</p></div>
   <div class="offers">
-    {offer('Landing page','Uma página, um objetivo: levar o cliente ao seu WhatsApp.',[('Seções','até 6'),('Prazo','até 10 dias'),('Rodadas de ajuste','1'),('Pixel Meta e Google','incluso'),('Hospedagem do 1º ano','inclusa')],'10x R$ 117','sem juros, ou R$ 1.170 à vista','Quero a minha','sites.html',more=('Ver detalhes','sites.html'))}
-    {offer('Site completo','O site inteiro, pronto para receber reserva sem comissão.',[('Páginas','até 10'),('Prazo','até 30 dias'),('Idiomas','2'),('Reserva, mapa, Instagram','integrados'),('SEO e Perfil Google','configurados')],'10x R$ 287','sem juros, ou R$ 2.870 à vista','Quero o meu','sites.html',hl=True,more=('Ver detalhes','sites.html'))}
+    {offer_home('Landing page','Uma página, um objetivo: levar o cliente ao seu WhatsApp.',[('Seções','até 6'),('Prazo','até 10 dias'),('Rodadas de ajuste','1'),('Pixel Meta e Google','incluso'),('Hospedagem do 1º ano','inclusa')],'10x R$ 117','sem juros, ou R$ 1.170 à vista','Quero a minha','sites.html',more=('Ver detalhes','sites.html'))}
+    {offer_home('Site completo','O site inteiro, pronto para receber reserva sem comissão.',[('Páginas','até 10'),('Prazo','até 30 dias'),('Idiomas','2'),('Reserva, mapa, Instagram','integrados'),('SEO e Perfil Google','configurados')],'10x R$ 287','sem juros, ou R$ 2.870 à vista','Quero o meu','sites.html',hl=True,more=('Ver detalhes','sites.html'))}
   </div></div></section>
 
 <section class="sec dark" id="estrategia"><div class="orb" style="width:520px;height:520px;background:var(--ceu);left:-200px;top:20%;opacity:.25"></div><div class="wrap">
   <div class="c rv"><span class="eb">Projetos maiores</span><h2>Quando o problema é maior<br>que uma peça.</h2></div>
   <div class="offers">
-    {offer('Estratégia 90 dias','Para quem já tentou de tudo. Três meses para descobrir o que funciona no seu negócio.',[('Mês 1','diagnóstico e plano'),('Mês 2','você executa, a gente alinha'),('Mês 3','números e próximo plano'),('Reuniões','3, uma por mês'),('WhatsApp no dia a dia','não')],'10x R$ 267','sem juros, ou R$ 2.670 à vista','Quero a estratégia','estrategia-90-dias.html',more=('Ver detalhes','estrategia-90-dias.html'))}
-    {offer('Setup de abertura','Você investiu na obra. Agora o cliente precisa chegar no primeiro dia.',[('Site completo','incluso'),('Instagram pronto para abrir','incluso'),('Pacote 4 vídeos de lançamento','incluso'),('Perfil no Google','configurado'),('Plano de lançamento','90 dias'),('Prazo','até 30 dias')],'10x R$ 800','sem juros, a partir de R$ 8.000','Vou abrir um negócio','setup-de-abertura.html',more=('Ver tudo o que vem','setup-de-abertura.html'))}
+    {offer_home('Estratégia 90 dias','Para quem já tentou de tudo. Três meses para descobrir o que funciona no seu negócio.',[('Mês 1','diagnóstico e plano'),('Mês 2','você executa, a gente alinha'),('Mês 3','números e próximo plano'),('Reuniões','3, uma por mês'),('WhatsApp no dia a dia','não')],'10x R$ 267','sem juros, ou R$ 2.670 à vista','Quero a estratégia','estrategia-90-dias.html',more=('Ver detalhes','estrategia-90-dias.html'))}
+    {offer_home('Setup de abertura','Você investiu na obra. Agora o cliente precisa chegar no primeiro dia.',[('Site completo','incluso'),('Instagram pronto para abrir','incluso'),('Pacote 4 vídeos de lançamento','incluso'),('Perfil no Google','configurado'),('Plano de lançamento','90 dias'),('Prazo','até 60 dias')],'Sob consulta','','Vou abrir um negócio','setup-de-abertura.html',more=('Ver tudo o que vem','setup-de-abertura.html'))}
   </div></div></section>
 
 <section class="sec deep"><div class="orb" style="width:520px;height:520px;background:var(--ceu);left:-200px;top:20%;opacity:.28"></div><div class="orb" style="width:420px;height:420px;background:var(--luz);right:-160px;bottom:-120px;opacity:.2"></div><div class="wrap">
@@ -238,12 +244,13 @@ home = f'''
 <section class="sec light" id="cursos"><div class="orb" style="width:480px;height:480px;background:var(--luz);left:-160px;bottom:-160px"></div><div class="wrap">
   <div class="c rv"><span class="eb">Conhecimento</span><h2>Prefere fazer você mesmo?</h2><p class="lead">O que aplicamos nos clientes, em materiais curtos e diretos.</p></div>
   <div class="courses">
-    <div class="course glass rv"><span class="tg on">Primeiro lançamento</span><h3>Templates para pousadas</h3><p>Posts e stories editáveis no Canva para a temporada inteira.</p><span class="p">R$ 87</span></div>
-    <div class="course glass rv"><span class="tg">Em breve</span><h3>Reservas diretas</h3><p>Como depender menos do Booking com site, Google e WhatsApp.</p><span class="p">R$ 137</span></div>
-    <div class="course glass rv"><span class="tg">Em breve</span><h3>Roteiros de vídeo</h3><p>Roteiros prontos para negócio local gravar com o celular.</p><span class="p">R$ 47</span></div>
-    <div class="course glass rv"><span class="tg">Em breve</span><h3>Políticas da pousada</h3><p>Check-in, cancelamento, pets e crianças, prontos para adaptar.</p><span class="p">R$ 67</span></div>
+    <div class="course glass rv"><span class="tg">Em breve</span><h3>Templates para pousadas</h3><p>Posts e stories editáveis no Canva para a temporada inteira.</p></div>
+    <div class="course glass rv"><span class="tg">Em breve</span><h3>Reservas diretas</h3><p>Como depender menos do Booking com site, Google e WhatsApp.</p></div>
+    <div class="course glass rv"><span class="tg">Em breve</span><h3>Roteiros de vídeo</h3><p>Roteiros prontos para negócio local gravar com o celular.</p></div>
+    <div class="course glass rv"><span class="tg">Em breve</span><h3>Políticas da pousada</h3><p>Check-in, cancelamento, pets e crianças, prontos para adaptar.</p></div>
   </div>
-  <div class="free glass rv"><div><h3>Calendário do turismo 2027, grátis</h3><p>Feriados, eventos e alta temporada, mês a mês.</p></div><a class="btn" href="#contato">Receber no WhatsApp</a></div>
+  <div class="free glass rv"><div><h3>Calendário do turismo 2027, grátis</h3><p>Feriados, eventos e alta temporada, mês a mês.</p></div><form class="isca" id="isca" action="/api/lista" method="post"><input type="hidden" name="origem" value="calendario-2027"><label class="isca-campo"><span class="vh">Seu e-mail</span><input name="email" type="email" required autocomplete="email" placeholder="seu@email.com"></label><button class="btn" type="submit">Receber por e-mail</button><small class="isca-ok" role="status" aria-live="polite"></small></form></div>
+  <p class="isca-lgpd rv">Usamos seu e-mail só para enviar o calendário e novidades da Explore. Você sai da lista quando quiser.</p>
 </div></section>
 
 <section class="sec dark" style="padding-bottom:clamp(64px,8vw,104px)">
@@ -261,19 +268,19 @@ home = f'''
       <div class="glass"><img src="assets/joao.jpg" alt="João Teixeira"><b>João Teixeira</b><span>Engenheiro de produção, estrategista de marketing e inteligência artificial</span></div>
       <div class="glass"><img src="assets/pablo.jpg" alt="Pablo"><b>Pablo</b><span>Advogado, comercial, inteligência artificial e atendimento</span></div>
     </div></div>
-  {faq([('Como eu pago?','No cartão em até 10x sem juros ou à vista no Pix. O pacote de conteúdo é 50% na marcação e 50% na entrega.'),('Vocês atendem fora do Nordeste?','Sim. Sites, estratégia e cursos são feitos a distância. A captação de vídeo vai até a sua cidade nas datas da agenda.'),('O que acontece depois do primeiro ano do site?','Você assina o plano de cuidado (R$ 97 por mês a landing, R$ 177 o site) ou leva o site para onde quiser.'),('Vocês fazem tráfego pago?','Com parceiros de confiança. Fale com a gente e indicamos.')])}
+  {faq([('Como eu pago?','No cartão em até 10x sem juros ou à vista no Pix. O pacote de conteúdo é 50% na marcação e 50% na entrega.'),('Vocês atendem fora do Nordeste?','Sim. Sites, estratégia e cursos são feitos a distância. A captação de vídeo vai até a sua cidade nas datas da agenda.'),('O que acontece depois do primeiro ano do site?','Você pode assinar o plano de cuidado, que mantém o site no ar e atualizado, ou levar o site para onde quiser.'),('Vocês fazem tráfego pago?','Com parceiros de confiança. Fale com a gente e indicamos.')])}
 </div></section>
 '''
 page('index.html', 'Explore Digital, home v4', 'Rascunho da home de uma agência de marketing para negócio local, em três etapas: ser encontrado, ser escolhido e vender direto. Verde profundo com cartões de vidro fosco, seções em menta e botões laranja, estilo página de produto premium.', home)
 
 # ---------------- VÍDEOS ----------------
-b = phero('Conteúdo · Pacote 4 vídeos', 'Quatro vídeos.<br><span class="l">Um dia de gravação.</span>', 'A gente vai até o seu negócio, grava e entrega quatro vídeos prontos para postar. Sem contrato e sem mensalidade.', 'R$ 970', 'por pacote', 'Ver datas na minha cidade', 'noworries.jpg', ('play','Reel 1 de 4 entregue','Pronto para Reels e TikTok'), ('cal','Captação confirmada','Cumbuco, 22 de janeiro'))
+b = phero('Conteúdo · Pacote 4 vídeos', 'Quatro vídeos.<br><span class="l">Um dia de gravação.</span>', 'A gente vai até o seu negócio, grava e entrega quatro vídeos prontos para postar. Sem contrato e sem mensalidade.', 'R$ 970', 'por pacote', 'Ver destinos abertos', 'noworries.jpg', ('play','Reel 1 de 4 entregue','Pronto para Reels e TikTok'), ('cal','Agenda aberta','Pipa, Cumbuco e Taíba'))
 b = b.replace('href="#contato">Ver datas', 'href="#datas">Ver datas')
 b += forwho('Para quem não tem tempo, equipe ou paciência para gravar.', [('1','Seu perfil não mostra o melhor do lugar.','Você sabe que o espaço é bonito, mas as fotos e vídeos do perfil não fazem jus.'),('2','Não tem quem grave.','Contratar videomaker por conta e editar sozinho toma um tempo que você não tem.'),('3','Não quer contrato.','Já pagou agência todo mês sem ver resultado. Aqui você paga por entrega.')])
 b += includes('Tudo o que precisa para postar.', 'Do roteiro ao arquivo pronto, sem você precisar pensar em nada técnico.', [('4 roteiros aprovados antes','Escritos a partir das perguntas que seus clientes já fazem.'),('1 dia de captação','Um captador da nossa rede vai até o seu negócio.'),('4 vídeos editados','Corte, legenda, trilha e capa, no formato vertical.'),('Pronto para Reels e TikTok','Você recebe os arquivos e as legendas para postar.'),('1 rodada de ajuste','Se algo não ficou como você queria, a gente ajusta.'),('Sem fidelidade','Gostou, repete no mês seguinte. Não gostou, não paga mais nada.')])
 b += howto('Do pedido ao vídeo pronto em 4 passos.', [('Escolha a data','Veja a agenda da sua cidade ou peça uma nova data.','Até 3 negócios por data'),('Reserve a vaga','50% na marcação da data, 50% na entrega dos vídeos.',''),('Aprove os roteiros','A gente manda os 4 roteiros antes da gravação.','Até 3 dias antes'),('Receba os vídeos','Arquivos editados, prontos para postar.','Em até 7 dias')])
-b += f'<section class="sec dark" id="datas"><div class="wrap"><div class="c rv"><span class="eb">Agenda</span><h2>Datas de janeiro e fevereiro.</h2><p class="lead">A agenda abre por cidade. Quando juntamos 3 negócios, a data é confirmada.</p></div>{book()}</div></section>'
-b += pricing(offer('Pacote 4 vídeos','Roteiro, captação, edição e entrega.',[('Vídeos','4 verticais'),('Captação','1 dia no seu negócio'),('Roteiros','aprovados antes'),('Entrega','até 7 dias'),('Contrato','nenhum')],'R$ 970','50% na marcação, 50% na entrega','Ver datas','#datas',solo=True), [('E se minha cidade não estiver na agenda?','Peça uma data no formulário. Quando juntarmos 3 negócios na cidade, abrimos a agenda e avisamos você.'),('Quem grava?','Um captador da nossa rede na sua região. A direção, o roteiro e a edição são nossos.'),('Posso postar em qualquer rede?','Sim. Os vídeos são seus, no formato vertical, para Instagram, TikTok e YouTube Shorts.'),('E se chover no dia?','Remarcamos para a próxima data disponível na sua cidade, sem custo.')])
+b += f'<section class="sec dark" id="datas"><div class="wrap"><div class="c rv"><span class="eb">Agenda</span><h2>Destinos abertos para captação.</h2><p class="lead">A agenda abre por cidade. Quando juntamos 3 negócios, a data é confirmada.</p></div>{book()}</div></section>'
+b += pricing(offer('Pacote 4 vídeos','Roteiro, captação, edição e entrega.',[('Vídeos','4 verticais'),('Captação','1 dia no seu negócio'),('Roteiros','aprovados antes'),('Entrega','até 7 dias'),('Contrato','nenhum')],'R$ 970','50% na marcação, 50% na entrega','Ver destinos','#datas',solo=True), [('E se minha cidade não estiver na agenda?','Peça uma data no formulário. Quando juntarmos 3 negócios na cidade, abrimos a agenda e avisamos você.'),('Quem grava?','Um captador da nossa rede na sua região. A direção, o roteiro e a edição são nossos.'),('Posso postar em qualquer rede?','Sim. Os vídeos são seus, no formato vertical, para Instagram, TikTok e YouTube Shorts.'),('E se chover no dia?','Remarcamos para a próxima data disponível na sua cidade, sem custo.')])
 b += nextstep('Coloque os vídeos para trabalhar num site.', 'Com uma landing page, quem vê o vídeo cai direto no seu WhatsApp.', 'Ver landing page', 'sites.html')
 page('conteudo.html', 'Conteúdo, Explore Digital', 'Página de produto de um pacote de quatro vídeos verticais com captação no local, roteiro e edição, com agenda de datas por cidade e formulário de disponibilidade.', b, 'conteudo.html')
 
@@ -325,13 +332,19 @@ b += nextstep('Vai abrir um negócio novo?', 'O Setup de abertura entrega site, 
 page('estrategia-90-dias.html', 'Estratégia 90 dias, Explore Digital', 'Página de produto de uma consultoria de marketing de 90 dias com diagnóstico, plano e três reuniões mensais.', b, 'estrategia-90-dias.html')
 
 # ---------------- SETUP ----------------
-b = phero('Setup de abertura', 'Você investiu na obra.<br><span class="l">Agora o cliente precisa chegar.</span>', 'Site, Instagram, vídeos e plano de lançamento prontos em até 30 dias, antes de abrir as portas.', '10x R$ 800', 'sem juros, a partir de R$ 8.000', 'Vou abrir um negócio', 'laduna.jpg', ('key','Abertura em 30 dias','Tudo pronto antes do primeiro cliente'), ('globe','Site e Instagram no ar','Desde o primeiro dia'))
+b = phero('Setup de abertura', 'Você investiu na obra.<br><span class="l">Agora o cliente precisa chegar.</span>', 'Site, Instagram, vídeos e plano de lançamento prontos em até 60 dias, antes de abrir as portas.', 'Sob consulta', 'orçamento conforme o tamanho do projeto', 'Vou abrir um negócio', 'laduna.jpg', ('key','Abertura em 60 dias','Tudo pronto antes do primeiro cliente'), ('globe','Site e Instagram no ar','Desde o primeiro dia'))
 b += forwho('Para quem está abrindo e não pode errar.', [('1','Já gastou com obra, móveis e equipe.','O dinheiro foi para a estrutura e o marketing ficou para depois.'),('2','Abre em poucas semanas.','Não dá tempo de contratar três fornecedores e coordenar todo mundo.'),('3','Quer começar do jeito certo.','Marca, site e perfil coerentes desde o primeiro post.')])
 b += includes('Tudo o que vem no Setup.', 'Um pacote só, um responsável só, uma data de entrega.', [('Site completo','Até 10 páginas, 2 idiomas, reservas e integrações.'),('Instagram pronto para abrir','Bio, destaques e os primeiros posts publicados.'),('Pacote 4 vídeos de lançamento','Captação no seu espaço, editados para a abertura.'),('Perfil no Google','Criado e configurado, com fotos e horários.'),('Plano de lançamento','O que fazer nos primeiros 90 dias, semana a semana.'),('Assessoria de operação','Canais de reserva, políticas e atendimento pelo WhatsApp, de quem já tocou hostel.')])
-b += howto('Pronto em até 30 dias.', [('Imersão','Visita ou chamada, briefing e levantamento do que já existe.','Semana 1 · dias 1 a 7'),('Marca e conteúdo','Textos, fotos, roteiros e o dia de captação dos vídeos.','Semana 2 · dias 8 a 14'),('Site, Instagram e Google','Construção, primeiros posts e perfil no Google, com sua revisão.','Semana 3 · dias 15 a 22'),('Ajustes e lançamento','Última revisão, plano de lançamento entregue e tudo no ar.','Semana 4 · dias 23 a 30')])
-b += pricing(offer('Setup de abertura','Tudo pronto antes de abrir as portas.',[('Site completo','incluso'),('Instagram pronto para abrir','incluso'),('Pacote 4 vídeos de lançamento','incluso'),('Perfil no Google','configurado'),('Plano de lançamento','90 dias'),('Assessoria de operação','inclusa'),('Prazo','até 30 dias')],'10x R$ 800','sem juros, a partir de R$ 8.000','Vou abrir um negócio','#contato',solo=True), [('Por que a partir de?','O valor muda com o tamanho do projeto: número de páginas, idiomas e se a captação exige deslocamento.'),('Preciso continuar com vocês depois?','Não. Depois da abertura você segue com quem quiser. Se quiser, temos o plano de cuidado do site.'),('Vocês fazem a marca do zero?','Se ainda não tiver identidade visual, orçamos junto.'),('Atendem fora do Nordeste?','Sim. A captação entra na agenda da cidade mais próxima ou com deslocamento orçado.')])
+b += howto('Pronto em até 60 dias.', [('Imersão','Visita ou chamada, briefing e levantamento do que já existe.','Semanas 1 e 2 · dias 1 a 14'),('Marca e conteúdo','Textos, fotos, roteiros e o dia de captação dos vídeos.','Semanas 3 e 4 · dias 15 a 30'),('Site, Instagram e Google','Construção, primeiros posts e perfil no Google, com sua revisão.','Semanas 5 e 6 · dias 31 a 45'),('Ajustes e lançamento','Última revisão, plano de lançamento entregue e tudo no ar.','Semanas 7 e 8 · dias 46 a 60')])
+# quanto custaria contratar cada parte separado (valores das páginas de produto; os 3 novos a confirmar com o João)
+SEPARADO = [('Site completo','R$ 2.870'),('Pacote 4 vídeos de lançamento','R$ 970'),('Estratégia e plano de lançamento de 90 dias','R$ 2.670'),('Instagram pronto para abrir','R$ 970'),('Perfil no Google configurado','R$ 470'),('Assessoria de operação','R$ 1.170')]
+_tot = sum(int(v.replace('R$ ','').replace('.','')) for _,v in SEPARADO)
+_rows = ''.join(f'<tr><th>{a}</th><td>{v}</td></tr>' for a,v in SEPARADO) + f'<tr class="tot"><th>Total contratando separado</th><td>R$ {_tot:,}'.replace(',','.') + '</td></tr>'
+b += f'''<section class="sec dark"><div class="wrap"><div class="c rv"><span class="eb">Valores</span><h2>Quanto custaria separado.</h2><p class="lead">Cada parte do Setup também é vendida sozinha. No Setup você paga menos que a soma e tem um responsável só.</p></div>
+<div class="glass rv cmpt-w setupt"><table class="cmpt"><thead><tr><th>Parte do Setup</th><th>Separado</th></tr></thead><tbody>{_rows}</tbody></table></div></div></section>'''
+b += pricing(offer('Setup de abertura','Tudo pronto antes de abrir as portas.',[('Site completo','incluso'),('Instagram pronto para abrir','incluso'),('Pacote 4 vídeos de lançamento','incluso'),('Perfil no Google','configurado'),('Plano de lançamento','90 dias'),('Assessoria de operação','inclusa'),('Prazo','até 60 dias')],'Sob consulta','orçamento conforme o tamanho do projeto','Pedir orçamento','#contato',solo=True), [('Por que sob consulta?','O valor muda com o tamanho do projeto: número de páginas, idiomas e se a captação exige deslocamento. Em 15 minutos de conversa fechamos o orçamento.'),('Preciso continuar com vocês depois?','Não. Depois da abertura você segue com quem quiser. Se quiser, temos o plano de cuidado do site.'),('Vocês fazem a marca do zero?','Se ainda não tiver identidade visual, orçamos junto.'),('Atendem fora do Nordeste?','Sim. A captação entra na agenda da cidade mais próxima ou com deslocamento orçado.')])
 b += nextstep('Abriu? Mantenha o ritmo.', 'Com o Pacote 4 vídeos você renova o conteúdo todo mês, sem contrato.', 'Ver pacote de vídeos', 'conteudo.html')
-page('setup-de-abertura.html', 'Setup de abertura, Explore Digital', 'Página de produto de um pacote completo de marketing para negócio que está abrindo: site, Instagram, vídeos, Google e plano de lançamento em 30 dias.', b, 'setup-de-abertura.html')
+page('setup-de-abertura.html', 'Setup de abertura, Explore Digital', 'Página de produto de um pacote completo de marketing para negócio que está abrindo: site, Instagram, vídeos, Google e plano de lançamento em 60 dias.', b, 'setup-de-abertura.html')
 
 # ---------------- PORTFÓLIO ----------------
 
@@ -366,8 +379,12 @@ def case_extra(k):
 <section class="sec deep"><div class="wrap"><div class="c rv"><span class="eb">Funções</span><h2>O que o site faz.</h2><p class="lead">Cada função existe para levar o visitante até a reserva.</p></div><div class="inc">{ft}</div></div></section>
 <section class="sec dark"><div class="wrap"><div class="c rv"><span class="eb">Integrações</span><h2>Conectado ao que o negócio já usa.</h2></div><div class="integ rv">{it}</div></div></section>"""
 
-def device(k, url=''):
-    return f'<div class="devices rv"><div class="laptop"><div class="lbar"><i></i><i></i><i></i></div><div class="screen" style="background-image:url(assets/cases/{k}-d.jpg)"></div></div><div class="phone"><div class="screen" style="background-image:url(assets/cases/{k}-m.jpg)"></div></div></div>'
+def device(k, url='', nome=''):
+    # mockup clicável: abre o visualizador com o site inteiro para rolar
+    return f'''<div class="devices rv" data-viewer role="button" tabindex="0" aria-label="Abrir o site em tela grande"><div class="laptop"><div class="lbar"><i></i><i></i><i></i></div><div class="screen" style="background-image:url(assets/cases/{k}-d.jpg)"></div></div><div class="phone"><div class="screen" style="background-image:url(assets/cases/{k}-m.jpg)"></div></div><span class="vtip glass">Clique para navegar</span></div>
+<div class="ctas" style="margin-top:64px"><button type="button" class="more vopen" data-viewer>Navegar pelo site em tela grande</button></div>
+<dialog class="viewer" id="viewer" aria-label="Site {nome}"><div class="vbar"><div class="vseg" role="group" aria-label="Tela"><button type="button" data-modo="d" aria-pressed="true">Computador</button><button type="button" data-modo="m" aria-pressed="false">Celular</button></div><span class="vnome">{nome}</span><button type="button" class="vclose" aria-label="Fechar">×</button></div>
+<div class="vstage"><div class="vframe d"><div class="lbar"><i></i><i></i><i></i></div><div class="vscroll" tabindex="0"><img data-d="assets/cases/{k}-full-d.jpg" data-m="assets/cases/{k}-full-m.jpg" alt="Página inicial do site {nome}"></div></div></div><p class="vhint">Role dentro da tela para ver o site inteiro.</p></dialog>'''
 sc = ''
 for k,n,loc,url,d,tags,hl in SITES:
     sc += f'<a class="case glass rv" href="case-{k}.html"><div class="pic shot" style="background-image:url(assets/cases/{k}-d.jpg)"></div><div class="bd"><span class="loc">{loc}</span><h3>{n}</h3><p>{hl}</p><span class="more" style="margin-top:auto">Ver o projeto</span></div></a>'
@@ -393,7 +410,7 @@ for k,n,loc,url,d,tags,hl in SITES:
     visit = f'<a class="btn" href="{url}" target="_blank" rel="noopener">Visitar o site</a>' if url else '<span class="soon">Link do site a confirmar</span>'
     b = f"""<header class="hero c"><div class="wrap"><a class="more back" href="portfolio.html#p-sites">Portfólio</a><span class="eb">{loc}</span><h1>{n}</h1><p class="lead">{d}</p>
 <div class="ctas">{visit}<a class="more" href="sites.html">Quero um site assim</a></div>
-{device(k)}
+{device(k, nome=n)}
 <div class="tags" style="justify-content:center;margin-top:36px">{t}</div></div></header>"""
     b += case_extra(k)
     b += reels(SLUG[k], 'Conteúdo que também fizemos.', 'Além do site, cuidamos do perfil. Toque para assistir.')
