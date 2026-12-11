@@ -81,36 +81,23 @@
     "tagline": "Site, vídeo e estratégia para negócio local.",
     "items": [
       {
-        "key": "calendario",
-        "title": "Calendário do turismo 2027",
-        "desc": "O ano inteiro, mês a mês, com o que postar e o que vender. R$ 29,90.",
-        "badge": "Novo"
+        "key": "whatsapp",
+        "title": "Fale com a gente"
+      },
+      {
+        "key": "produtos",
+        "title": "Produtos",
+        "desc": "Sites, conteúdo, estratégia e setup"
       },
       {
         "key": "gratis",
         "title": "Feriados e datas 2027",
-        "desc": "Os 10 feriadões e as 40 datas do turismo, grátis no seu e-mail.",
         "badge": "Grátis"
       },
       {
-        "key": "conteudo",
-        "title": "4 conteúdos em 1 dia de gravação",
-        "desc": "Pipa, Cumbuco, Taíba, Capão da Canoa e Porto Alegre, de dezembro a março."
-      },
-      {
-        "key": "solucoes",
-        "title": "Sites, estratégia e setup",
-        "desc": "Tudo o que a gente faz para o seu negócio vender direto."
-      },
-      {
-        "key": "portfolio",
-        "title": "Portfólio",
-        "desc": "Sites e perfis que já passaram por aqui."
-      },
-      {
-        "key": "whatsapp",
-        "title": "Falar com a gente",
-        "badge": "Agenda de {month}"
+        "key": "calendario",
+        "title": "Calendário do turismo 2027",
+        "badge": "R$ 29,90"
       }
     ],
     "wa_message_reserva": "Olá! Quero reservar um serviço da Explore para {month}. Podem me passar a disponibilidade da agenda?",

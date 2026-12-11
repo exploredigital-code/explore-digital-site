@@ -46,9 +46,7 @@ export function BioView() {
     switch (key) {
       case 'calendario': return comOrigem(`/${locale}/calendario-2027`)
       case 'gratis': return comOrigem(`/${locale}/calendario-2027`) + '#gratis'
-      case 'conteudo': return comOrigem(`/${locale}/conteudo`) + '#datas'
-      case 'solucoes': return comOrigem(`/${locale}`) + '#etapas'
-      case 'portfolio': return comOrigem(`/${locale}/portfolio`)
+      case 'produtos': return comOrigem(`/${locale}`)
       case 'whatsapp': return WA_BASE + encodeURIComponent(t('wa_message_reserva', { month }))
       default: return comOrigem(`/${locale}`)
     }
@@ -116,9 +114,9 @@ export function BioView() {
             quadradinho e calendário são genéricos, não distinguem um item do
             outro e comem largura numa tela de 390px.
 
-            O primeiro tem destaque, mas por borda e não por preenchimento
-            laranja: cheio, ele pesava tanto que os outros dois pareciam
-            desativados. Os três precisam parecer clicáveis. */}
+            Quatro itens só: contato, produtos (o site) e os infoprodutos, o
+            grátis antes do pago. O Calendário 2027 é o destaque em laranja
+            cheio, com texto verde, a pedido do João (11/12/2026). */}
         <nav id="conteudo" tabIndex={-1} className="flex flex-col gap-2.5">
           {items.map((item, i) => {
             const destaque = item.key === 'calendario'
@@ -129,17 +127,17 @@ export function BioView() {
               <>
                 <span className="flex-1 min-w-0">
                   <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                    <span className="text-[16px] font-bold leading-tight text-menta">
+                    <span className={cn('text-[16px] font-bold leading-tight', destaque ? 'text-verde' : 'text-menta')}>
                       {withMonth(item.title)}
                     </span>
                     {item.badge && (
-                      <span className="shrink-0 rounded-full bg-verde/60 px-2.5 py-[3px] text-[10px] font-semibold uppercase tracking-[0.06em] text-verde-luz">
+                      <span className={cn('shrink-0 rounded-full px-2.5 py-[3px] text-[10px] font-semibold uppercase tracking-[0.06em]', destaque ? 'bg-verde text-menta' : 'bg-verde/60 text-verde-luz')}>
                         {withMonth(item.badge)}
                       </span>
                     )}
                   </span>
                   {item.desc && (
-                    <span className="block text-[13px] leading-snug text-menta-fraca mt-1">
+                    <span className={cn('block text-[13px] leading-snug mt-1', destaque ? 'text-verde' : 'text-menta-fraca')}>
                       {item.desc}
                     </span>
                   )}
@@ -151,7 +149,7 @@ export function BioView() {
               'group flex items-center w-full rounded-2xl px-5 py-4 min-h-[64px]',
               'border transition-all duration-200 active:scale-[0.985]',
               destaque
-                ? 'bg-sol/[0.14] border-sol/55 hover:bg-sol/20 hover:border-sol'
+                ? 'bg-sol border-sol hover:bg-[#EC8B48] hover:border-[#EC8B48]'
                 : 'bg-white/[0.06] border-white/[0.14] hover:bg-white/[0.11] hover:border-white/30'
             )
 

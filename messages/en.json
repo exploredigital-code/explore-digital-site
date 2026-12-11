@@ -81,36 +81,23 @@
     "tagline": "Websites, video and strategy for local businesses.",
     "items": [
       {
-        "key": "calendario",
-        "title": "2027 Tourism Calendar",
-        "desc": "The whole year, month by month, with what to post and what to sell. R$ 29.90.",
-        "badge": "New"
+        "key": "whatsapp",
+        "title": "Talk to us"
+      },
+      {
+        "key": "produtos",
+        "title": "Products",
+        "desc": "Websites, content, strategy and setup"
       },
       {
         "key": "gratis",
         "title": "2027 holidays and dates",
-        "desc": "The 10 long weekends and 40 tourism dates, free in your inbox.",
         "badge": "Free"
       },
       {
-        "key": "conteudo",
-        "title": "4 pieces of content in 1 day of filming",
-        "desc": "Pipa, Cumbuco, Taíba, Capão da Canoa and Porto Alegre, December to March."
-      },
-      {
-        "key": "solucoes",
-        "title": "Websites, strategy and setup",
-        "desc": "Everything we do so your business sells direct."
-      },
-      {
-        "key": "portfolio",
-        "title": "Portfolio",
-        "desc": "Websites and profiles we have worked on."
-      },
-      {
-        "key": "whatsapp",
-        "title": "Talk to us",
-        "badge": "{month} schedule"
+        "key": "calendario",
+        "title": "2027 Tourism Calendar",
+        "badge": "R$ 29.90"
       }
     ],
     "wa_message_reserva": "Hi! I'd like to book an Explore service for {month}. Could you share your availability?",
