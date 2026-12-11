@@ -120,6 +120,41 @@ export function Comportamento() {
       limpar.push(() => b.removeEventListener('click', tocar))
     })
 
+    // Portfólio da home: setas e barra de progresso da rolagem lateral
+    const tr = raiz.querySelector<HTMLElement>('#ptrack')
+    if (tr) {
+      const prev = raiz.querySelector<HTMLButtonElement>('#pprev')
+      const next = raiz.querySelector<HTMLButtonElement>('#pnext')
+      const bar = raiz.querySelector<HTMLElement>('#pbar')
+      const passo = () => {
+        const c = tr.querySelector<HTMLElement>('.pcard')
+        return c ? c.offsetWidth + parseFloat(getComputedStyle(tr).columnGap || '24') : tr.clientWidth
+      }
+      const atualizar = () => {
+        const max = tr.scrollWidth - tr.clientWidth
+        const vis = tr.scrollWidth ? tr.clientWidth / tr.scrollWidth : 1
+        if (bar) {
+          bar.style.width = `${Math.min(100, vis * 100)}%`
+          bar.style.left = `${max > 0 ? (tr.scrollLeft / max) * (100 - vis * 100) : 0}%`
+        }
+        if (prev) prev.disabled = tr.scrollLeft <= 2
+        if (next) next.disabled = tr.scrollLeft >= max - 2
+      }
+      const ir = (d: number) => () => tr.scrollBy({ left: d * passo(), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+      const voltar = ir(-1), avancar = ir(1)
+      prev?.addEventListener('click', voltar)
+      next?.addEventListener('click', avancar)
+      tr.addEventListener('scroll', atualizar, { passive: true })
+      window.addEventListener('resize', atualizar)
+      atualizar()
+      limpar.push(() => {
+        prev?.removeEventListener('click', voltar)
+        next?.removeEventListener('click', avancar)
+        tr.removeEventListener('scroll', atualizar)
+        window.removeEventListener('resize', atualizar)
+      })
+    }
+
     return () => limpar.forEach(fn => fn())
   }, [pathname, locale])
 

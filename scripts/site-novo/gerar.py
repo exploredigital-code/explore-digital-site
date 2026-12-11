@@ -137,13 +137,50 @@ def nextstep(h, p, btn, href):
     return f'<section class="sec dark" style="padding-bottom:0"><div class="wrap"><div class="next glass rv"><div><span class="eb" style="margin-bottom:10px">Depois disso</span><h3 style="font-size:clamp(24px,2.6vw,32px)">{h}</h3><p>{p}</p></div><a class="btn" href="{href}">{btn}</a></div></div></section>'
 
 # ---------------- HOME ----------------
+SITES = [
+ ('noworries','No Worries','Pipa (RN) · Hostel e suítes','https://noworries.com.br','Hostel no centro de Pipa para surfistas, aventureiros e nômades digitais. Site com reserva, páginas de quartos e um guia de Pipa que atrai visita pelo Google.',['Site','Reserva direta','Blog e guia local','Social media'],'Site com reserva direta e guia de Pipa'),
+ ('trips','Explore Trips','Viagens em grupo e esportes de aventura','https://www.exploretrips.com.br','Comunidade de viagens em grupo. Criamos a marca, o site em três idiomas e as redes sociais, e fazemos a gestão da marca.',['Marca','Site em 3 idiomas','Redes sociais','Gestão da marca'],'Marca, site e redes do zero'),
+ ('batevento','Bate Vento','Ilha do Guajirú (CE) · Pousada de kite','','Pousada na Ilha do Guajirú para quem vive de vento. Site institucional com busca de disponibilidade, quartos e guia da região.',['Site institucional','Busca de disponibilidade','4 idiomas'],'Site institucional com busca de disponibilidade'),
+ ('looping','Looping','Ilha do Guajirú e Preá (CE) · Escola de kitesurf','','Escola de kite com duas bases. Site em 3 idiomas com escolha da base, cursos, downwinds e reserva pelo WhatsApp.',['Site','Cursos e preços','Duas bases'],'Site para alunos do mundo inteiro'),
+ ('tripzkite','Tripz Kite Club','Litoral do Ceará · Escola de kitesurf','','Site institucional otimizado para busca e conversão, com cursos, calendário de kitetrips e reserva.',['Site','Landing page','Calendário de viagens'],'Site com cursos e calendário de kitetrips'),
+]
+CONT = [
+ ('cabare','Cabaré du Vento','Preá, Cruz (CE) · Beach club, pousada e restaurante','De 20 mil a 41 mil seguidores em 1 ano','Estratégia de conteúdo e campanhas de Meta Ads que levaram a marca ao público nacional e internacional.',['Social media','Meta Ads','Conteúdo'],True),
+ ('maresiasdoleme','Maresias do Leme','Rio de Janeiro (RJ) · Hostel','De 27 mil a 110 mil seguidores em 2 anos','Vídeos dinâmicos que constroem comunidade e vendem. Hoje o hostel tem fila de espera na alta temporada.',['Produção de conteúdo','Social media'],True),
+ ('villaconduru','Villa Conduru','Preá, Cruz (CE) · Casas de temporada','','Conteúdo e Meta Ads que colocaram a marca no radar do público de kitesurf.',['Social media','Meta Ads'],True),
+ ('laduna','La Duna Beach Club','Litoral do Ceará · Beach club','','Conteúdo que comunica a atmosfera do lugar e consolidou o espaço como destino de fim de semana.',['Social media','Conteúdo'],False),
+ (None,'Pousada Catavento','Pousada','','Social media mensal, com reels e stories, para uma pousada que vende direto pelo Instagram.',['Social media'],False),
+ (None,'Livento Group','Real Estate e Experience','','Duas marcas do mesmo grupo, imóveis e experiências, com social media para cada uma.',['Social media'],False),
+]
+
+
+# carrossel de projetos da home: todos os cases com página, 3 por vez no desktop
+FOTO_HOME = {'noworries':'noworries.jpg','tripzkite':'tripzkite.jpg','looping':'looping.jpg'}
+def strip_home():
+    itens = []
+    for img,n,loc,res,d,tags,page_ in CONT:
+        if page_: itens.append((img, n, loc, res or d, 'Conteúdo', f'{img}.jpg'))
+    for k,n,loc,url,d,tags,hl in SITES:
+        itens.append((k, n, loc, hl, 'Site', FOTO_HOME.get(k)))
+    out = ''
+    for k, n, loc, linha, tipo, foto in itens:
+        pic = f'<img src="assets/{foto}" alt="{n}" loading="lazy">' if foto else f'<img src="assets/cases/{k}-d.jpg" alt="{n}" loading="lazy" style="object-position:top">'
+        nv = len(VIDEOS.get(SLUG[k], []))
+        vid = f'<span class="pv">{ic("play")}{nv} vídeos</span>' if nv else ''
+        out += f'<a class="pcard glass" href="case-{k}.html"><div class="pic">{pic}<span class="pt">{tipo}</span>{vid}</div><div class="bd"><span class="loc">{loc}</span><h3>{n}</h3><p>{linha}</p><span class="more">Ver o projeto</span></div></a>'
+    return out
+REELS4 = [('villaconduru.jpg','Hospedagem','center'),('comida.jpg','Gastronomia','center'),('tripzkite.jpg','Pessoas','35% center'),('noworries.jpg','Destino','center')]
+def reels4(cls, tag=True):
+    r = ''.join(f'<div class="reel pic"><img src="assets/{f}" alt="" style="object-position:{pos}">' + (f'<span class="tagr">{t}</span>' if tag else '') + '</div>' for f,t,pos in REELS4)
+    return f'<div class="{cls}">{r}</div>'
+
 home = f'''
 <header class="hero bannerz" aria-roledescription="carrossel" aria-label="Ofertas">
   <div class="slides" id="slides">
     <section class="slide s-brand"><div class="wrap sl"><div><span class="eb">Explore Digital</span><h2 class="bh">Seja encontrado.<br><span class="l">Seja escolhido.</span><br>Venda direto.</h2><p class="lead">Site, vídeo e automação para negócio local. Feitos por quem já esteve atrás do balcão.</p><div class="ctas"><a class="btn" href="#contato">Falar com a Explore</a><a class="more" href="#etapas">Ver soluções</a></div></div>
       <div class="sp"><div class="pic"><img src="assets/hero.jpg" alt="" style="object-position:center 60%"></div><div class="float glass f1">{ic('globe')}<span><b>suapousada.com.br no ar</b><small>Aparecendo no Google</small></span></div><div class="float glass f2">{ic('chat')}<span><b>Nova mensagem</b><small>"Tem vaga para 12 de fevereiro?"</small></span></div></div></div></section>
     <section class="slide"><div class="wrap sl"><div><span class="eb">Conteúdo</span><h2 class="bh">Quatro vídeos.<br><span class="l">Um dia de gravação.</span></h2><p class="lead">Roteiro, captação no seu negócio, edição e entrega. Sem contrato.</p><div class="bp"><b>R$ 970</b>50% na marcação, 50% na entrega</div><div class="ctas"><a class="btn" href="conteudo.html#datas">Ver datas</a><a class="more" href="conteudo.html">Saiba mais</a></div></div>
-      <div class="sp reels2"><div class="reel pic"><img src="assets/noworries.jpg" alt=""></div><div class="reel pic"><img src="assets/cabare.jpg" alt=""></div></div></div></section>
+      {reels4('sp reels4')}</div></section>
     <section class="slide"><div class="wrap sl"><div><span class="eb">Sites</span><h2 class="bh">Um site que vende<br><span class="l">enquanto você atende.</span></h2><p class="lead">Landing page em 10 dias ou site completo com reserva direta em 30.</p><div class="bp"><b>10x R$ 117</b>landing page, sem juros</div><div class="ctas"><a class="btn" href="sites.html">Ver sites</a><a class="more" href="portfolio.html#p-sites">Ver portfólio</a></div></div>
       <div class="sp"><div class="devices mini"><div class="laptop"><div class="lbar"><i></i><i></i><i></i></div><div class="screen" style="background-image:url(assets/cases/batevento-d.jpg)"></div></div><div class="phone"><div class="screen" style="background-image:url(assets/cases/batevento-m.jpg)"></div></div></div></div></div></section>
     <section class="slide"><div class="wrap sl"><div><span class="eb">Estratégia 90 dias</span><h2 class="bh">Pare de testar.<br><span class="l">Saiba o que funciona.</span></h2><p class="lead">Diagnóstico de 8 frentes, plano escrito e três meses de acompanhamento.</p><div class="bp"><b>10x R$ 267</b>sem juros</div><div class="ctas"><a class="btn" href="estrategia-90-dias.html">Ver estratégia</a></div></div>
@@ -172,7 +209,7 @@ home = f'''
       <p class="lead">Roteiro antes, captação no seu negócio, edição e entrega pronta para postar. Sem contrato. Se gostar, repete no mês seguinte.</p>
       <div class="specs"><div class="glass"><b>4</b><span>vídeos verticais editados</span></div><div class="glass"><b>1</b><span>dia de captação</span></div><div class="glass"><b>4</b><span>roteiros aprovados antes</span></div><div class="glass"><b>0</b><span>mensalidade</span></div></div>
       <div class="ctas" style="justify-content:flex-start"><a class="btn" href="conteudo.html#datas">Ver datas</a><a class="more" href="conteudo.html">Conhecer o pacote</a></div></div>
-    <div class="reels rv"><div class="reel pic"><img src="assets/noworries.jpg" alt=""><span class="tagr">Hostel, Pipa</span></div><div class="reel pic"><img src="assets/cabare.jpg" alt=""><span class="tagr">Beach club, Preá</span></div></div></div>
+    {reels4('reels q4 rv')}</div>
   {book()}
 </div></section>
 
@@ -211,12 +248,8 @@ home = f'''
 
 <section class="sec dark" style="padding-bottom:clamp(64px,8vw,104px)">
   <div class="wrap c rv"><span class="eb">Portfólio</span><h2>Negócios que já passaram por aqui.</h2></div>
-  <div class="strip">
-    <figure><div class="pic"><img src="assets/cabare.jpg" alt=""></div><figcaption><b>Cabaré du Vento</b>De 20 mil a 41 mil seguidores em 1 ano</figcaption></figure>
-    <figure><div class="pic"><img src="assets/maresiasdoleme.jpg" alt=""></div><figcaption><b>Maresias do Leme</b>De 27 mil a 110 mil seguidores em 2 anos</figcaption></figure>
-    <figure><div class="pic"><img src="assets/villaconduru.jpg" alt=""></div><figcaption><b>Villa Conduru</b>Casas de temporada, Preá (CE)</figcaption></figure>
-    <figure><div class="pic"><img src="assets/noworries.jpg" alt=""></div><figcaption><b>No Worries</b>Hostel, Pipa (RN)</figcaption></figure>
-  </div>
+  <div class="pstrip"><div class="ptrack" id="ptrack" tabindex="0" aria-label="Projetos">{strip_home()}</div>
+  <div class="wrap pnav"><button class="arr" id="pprev" type="button" aria-label="Projetos anteriores">‹</button><div class="pbar"><i id="pbar"></i></div><button class="arr" id="pnext" type="button" aria-label="Próximos projetos">›</button></div></div>
   <div class="wrap c" style="margin-top:32px"><a class="more" href="portfolio.html">Ver todos os projetos</a></div>
 </section>
 
@@ -301,21 +334,6 @@ b += nextstep('Abriu? Mantenha o ritmo.', 'Com o Pacote 4 vídeos você renova o
 page('setup-de-abertura.html', 'Setup de abertura, Explore Digital', 'Página de produto de um pacote completo de marketing para negócio que está abrindo: site, Instagram, vídeos, Google e plano de lançamento em 30 dias.', b, 'setup-de-abertura.html')
 
 # ---------------- PORTFÓLIO ----------------
-SITES = [
- ('noworries','No Worries','Pipa (RN) · Hostel e suítes','https://noworries.com.br','Hostel no centro de Pipa para surfistas, aventureiros e nômades digitais. Site com reserva, páginas de quartos e um guia de Pipa que atrai visita pelo Google.',['Site','Reserva direta','Blog e guia local','Social media'],'Site com reserva direta e guia de Pipa'),
- ('trips','Explore Trips','Viagens em grupo e esportes de aventura','https://www.exploretrips.com.br','Comunidade de viagens em grupo. Criamos a marca, o site em três idiomas e as redes sociais, e fazemos a gestão da marca.',['Marca','Site em 3 idiomas','Redes sociais','Gestão da marca'],'Marca, site e redes do zero'),
- ('batevento','Bate Vento','Ilha do Guajirú (CE) · Pousada de kite','','Pousada na Ilha do Guajirú para quem vive de vento. Site institucional com busca de disponibilidade, quartos e guia da região.',['Site institucional','Busca de disponibilidade','4 idiomas'],'Site institucional com busca de disponibilidade'),
- ('looping','Looping','Ilha do Guajirú e Preá (CE) · Escola de kitesurf','','Escola de kite com duas bases. Site em 3 idiomas com escolha da base, cursos, downwinds e reserva pelo WhatsApp.',['Site','Cursos e preços','Duas bases'],'Site para alunos do mundo inteiro'),
- ('tripzkite','Tripz Kite Club','Litoral do Ceará · Escola de kitesurf','','Site institucional otimizado para busca e conversão, com cursos, calendário de kitetrips e reserva.',['Site','Landing page','Calendário de viagens'],'Site com cursos e calendário de kitetrips'),
-]
-CONT = [
- ('cabare','Cabaré du Vento','Preá, Cruz (CE) · Beach club, pousada e restaurante','De 20 mil a 41 mil seguidores em 1 ano','Estratégia de conteúdo e campanhas de Meta Ads que levaram a marca ao público nacional e internacional.',['Social media','Meta Ads','Conteúdo'],True),
- ('maresiasdoleme','Maresias do Leme','Rio de Janeiro (RJ) · Hostel','De 27 mil a 110 mil seguidores em 2 anos','Vídeos dinâmicos que constroem comunidade e vendem. Hoje o hostel tem fila de espera na alta temporada.',['Produção de conteúdo','Social media'],True),
- ('villaconduru','Villa Conduru','Preá, Cruz (CE) · Casas de temporada','','Conteúdo e Meta Ads que colocaram a marca no radar do público de kitesurf.',['Social media','Meta Ads'],True),
- ('laduna','La Duna Beach Club','Litoral do Ceará · Beach club','','Conteúdo que comunica a atmosfera do lugar e consolidou o espaço como destino de fim de semana.',['Social media','Conteúdo'],False),
- (None,'Pousada Catavento','Pousada','','Social media mensal, com reels e stories, para uma pousada que vende direto pelo Instagram.',['Social media'],False),
- (None,'Livento Group','Real Estate e Experience','','Duas marcas do mesmo grupo, imóveis e experiências, com social media para cada uma.',['Social media'],False),
-]
 
 DET = {
  'noworries': dict(
