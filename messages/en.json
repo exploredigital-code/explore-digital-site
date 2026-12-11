@@ -76,19 +76,36 @@
   },
   "bio": {
     "meta_title": "Explore Digital · Links",
-    "meta_description": "Solutions, portfolio and contact for Explore Digital. Websites, video and automation for local businesses.",
+    "meta_description": "2027 Tourism Calendar, free guide, video package, solutions and portfolio from Explore Digital.",
     "handle": "@somosexplore",
-    "tagline": "Marketing for hospitality and experiences.",
+    "tagline": "Websites, video and strategy for local businesses.",
     "items": [
       {
+        "key": "calendario",
+        "title": "2027 Tourism Calendar",
+        "desc": "The whole year, month by month, with what to post and what to sell. R$ 29.90.",
+        "badge": "New"
+      },
+      {
+        "key": "gratis",
+        "title": "2027 holidays and dates",
+        "desc": "The 10 long weekends and 40 tourism dates, free in your inbox.",
+        "badge": "Free"
+      },
+      {
+        "key": "conteudo",
+        "title": "4 pieces of content in 1 day of filming",
+        "desc": "Pipa, Cumbuco, Taíba, Capão da Canoa and Porto Alegre, December to March."
+      },
+      {
         "key": "solucoes",
-        "title": "Solutions and prices",
-        "desc": "Websites, video, strategy and setup, with fixed prices."
+        "title": "Websites, strategy and setup",
+        "desc": "Everything we do so your business sells direct."
       },
       {
         "key": "portfolio",
-        "title": "What we have delivered",
-        "desc": "Brands, websites and content for clients in Ceará and Rio Grande do Norte"
+        "title": "Portfolio",
+        "desc": "Websites and profiles we have worked on."
       },
       {
         "key": "whatsapp",

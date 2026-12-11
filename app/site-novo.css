@@ -365,3 +365,16 @@ html{scroll-behavior:auto}}
 .sn .dark h2 .l,.sn .deep h2 .l{color:var(--luz)}
 .sn .light h2 .l{color:var(--medio)}
 @media(max-width:620px){.sn .specs.passos{grid-template-columns:minmax(0,1fr)}}
+.sn .calcapa{border-radius:28px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.45);border:1px solid var(--gb)}
+.sn .calcapa img{display:block;width:100%;height:auto}
+.sn .cal h1{font-size:clamp(36px,4.8vw,62px)}
+.sn .calpags{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:48px}
+.sn .calpags figure{margin:0}
+.sn .calpags img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.4);border:1px solid var(--gb)}
+.sn .calpags figcaption{margin-top:12px;font-size:14px;color:var(--sub);text-align:center}
+@media(max-width:940px){.sn .calpags{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sn .courses{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.sn a.course{color:inherit;transition:transform .25s}
+.sn a.course:hover{transform:translateY(-4px)}
+.sn .course .more{margin-top:auto}
+.sn .isca-ok a{color:var(--medio);font-weight:600;text-decoration:underline}

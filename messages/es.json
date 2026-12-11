@@ -76,19 +76,36 @@
   },
   "bio": {
     "meta_title": "Explore Digital · Enlaces",
-    "meta_description": "Soluciones, portafolio y atención de Explore Digital. Sitios, video y automatización para negocios locales.",
+    "meta_description": "Calendario del turismo 2027, material gratis, paquete de videos, soluciones y portafolio de Explore Digital.",
     "handle": "@somosexplore",
-    "tagline": "Marketing para hotelería y experiencias.",
+    "tagline": "Sitios, video y estrategia para negocios locales.",
     "items": [
       {
+        "key": "calendario",
+        "title": "Calendario del turismo 2027",
+        "desc": "Todo el año, mes a mes, con qué publicar y qué vender. R$ 29,90.",
+        "badge": "Nuevo"
+      },
+      {
+        "key": "gratis",
+        "title": "Feriados y fechas 2027",
+        "desc": "Los 10 feriados largos y las 40 fechas del turismo, gratis en tu correo.",
+        "badge": "Gratis"
+      },
+      {
+        "key": "conteudo",
+        "title": "4 contenidos en 1 día de grabación",
+        "desc": "Pipa, Cumbuco, Taíba, Capão da Canoa y Porto Alegre, de diciembre a marzo."
+      },
+      {
         "key": "solucoes",
-        "title": "Soluciones y precios",
-        "desc": "Sitios, video, estrategia y setup, con precio cerrado."
+        "title": "Sitios, estrategia y setup",
+        "desc": "Todo lo que hacemos para que tu negocio venda directo."
       },
       {
         "key": "portfolio",
-        "title": "Lo que ya hemos entregado",
-        "desc": "Marcas, webs y contenido de clientes en Ceará y Rio Grande do Norte"
+        "title": "Portafolio",
+        "desc": "Sitios y perfiles que ya pasaron por aquí."
       },
       {
         "key": "whatsapp",

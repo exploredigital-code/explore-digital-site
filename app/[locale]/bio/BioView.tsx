@@ -44,6 +44,9 @@ export function BioView() {
 
   const hrefFor = (key: string) => {
     switch (key) {
+      case 'calendario': return comOrigem(`/${locale}/calendario-2027`)
+      case 'gratis': return comOrigem(`/${locale}/calendario-2027`) + '#gratis'
+      case 'conteudo': return comOrigem(`/${locale}/conteudo`) + '#datas'
       case 'solucoes': return comOrigem(`/${locale}`) + '#etapas'
       case 'portfolio': return comOrigem(`/${locale}/portfolio`)
       case 'whatsapp': return WA_BASE + encodeURIComponent(t('wa_message_reserva', { month }))
@@ -118,7 +121,7 @@ export function BioView() {
             desativados. Os três precisam parecer clicáveis. */}
         <nav id="conteudo" tabIndex={-1} className="flex flex-col gap-2.5">
           {items.map((item, i) => {
-            const destaque = item.key === 'auditoria'
+            const destaque = item.key === 'calendario'
             const href = hrefFor(item.key)
             const externo = href.startsWith('http')
 

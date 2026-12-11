@@ -243,12 +243,13 @@ home = f'''
 <section class="sec light" id="cursos"><div class="orb" style="width:480px;height:480px;background:var(--luz);left:-160px;bottom:-160px"></div><div class="wrap">
   <div class="c rv"><span class="eb">Conhecimento</span><h2>Prefere fazer você mesmo?</h2><p class="lead">O que aplicamos nos clientes, em materiais curtos e diretos.</p></div>
   <div class="courses">
+    <a class="course glass rv" href="calendario-2027.html"><span class="tg on">Disponível</span><h3>Calendário do turismo 2027</h3><p>Feriados, eventos e temporadas mês a mês, com o que postar e o que vender.</p><span class="more">Ver o calendário</span></a>
     <div class="course glass rv"><span class="tg">Em breve</span><h3>Templates para pousadas</h3><p>Posts e stories editáveis no Canva para a temporada inteira.</p></div>
     <div class="course glass rv"><span class="tg">Em breve</span><h3>Reservas diretas</h3><p>Como depender menos do Booking com site, Google e WhatsApp.</p></div>
     <div class="course glass rv"><span class="tg">Em breve</span><h3>Roteiros de vídeo</h3><p>Roteiros prontos para negócio local gravar com o celular.</p></div>
     <div class="course glass rv"><span class="tg">Em breve</span><h3>Políticas da pousada</h3><p>Check-in, cancelamento, pets e crianças, prontos para adaptar.</p></div>
   </div>
-  <div class="free glass rv"><div><h3>Calendário do turismo 2027, grátis</h3><p>Feriados, eventos e alta temporada, mês a mês.</p></div><form class="isca" id="isca" action="/api/lista" method="post"><input type="hidden" name="origem" value="calendario-2027"><label class="isca-campo"><span class="vh">Seu e-mail</span><input name="email" type="email" required autocomplete="email" placeholder="seu@email.com"></label><button class="btn" type="submit">Receber por e-mail</button><small class="isca-ok" role="status" aria-live="polite"></small></form></div>
+  <div class="free glass rv"><div><h3>Feriados e datas 2027, grátis</h3><p>Os 10 feriadões do ano e as 40 datas que movem o turismo no Brasil.</p></div><form class="isca" id="isca" action="/api/lista" method="post"><input type="hidden" name="origem" value="feriados-2027"><label class="isca-campo"><span class="vh">Seu e-mail</span><input name="email" type="email" required autocomplete="email" placeholder="seu@email.com"></label><button class="btn" type="submit">Receber por e-mail</button><small class="isca-ok" role="status" aria-live="polite"></small></form></div>
   <p class="isca-lgpd rv">Usamos seu e-mail só para enviar o calendário e novidades da Explore. Você sai da lista quando quiser.</p>
 </div></section>
 
@@ -344,6 +345,37 @@ b += f'''<section class="sec dark"><div class="wrap"><div class="c rv"><span cla
 b += pricing(offer('Setup de abertura','Tudo pronto antes de abrir as portas.',[('Site completo','incluso'),('Conta Meta e perfil do Instagram','configurados'),('Publicações','36, para 3 meses'),('Ensaio fotográfico','incluso'),('Perfil no Google','configurado'),('Plano de lançamento','90 dias'),('Assessoria de operação','inclusa'),('Prazo','até 60 dias')],'Sob consulta','orçamento conforme o tamanho do projeto','Pedir orçamento','#contato',solo=True), [('Por que sob consulta?','O valor muda com o tamanho do projeto: número de páginas, idiomas e se a captação exige deslocamento. Em 15 minutos de conversa fechamos o orçamento.'),('Preciso continuar com vocês depois?','Não. Depois da abertura você segue com quem quiser. Se quiser, temos o plano de cuidado do site.'),('Vocês fazem a marca do zero?','Se ainda não tiver identidade visual, orçamos junto.'),('Atendem fora do Nordeste?','Sim. A captação entra na agenda da cidade mais próxima ou com deslocamento orçado.')])
 b += nextstep('Abriu? Mantenha o ritmo.', 'Com o Pacote 4 vídeos você renova o conteúdo todo mês, sem contrato.', 'Ver pacote de vídeos', 'conteudo.html')
 page('setup-de-abertura.html', 'Setup de abertura, Explore Digital', 'Página de produto de um pacote completo de marketing para negócio que está abrindo: site, Instagram, vídeos, Google e plano de lançamento em 60 dias.', b, 'setup-de-abertura.html')
+
+# ---------------- CALENDÁRIO DO TURISMO 2027 (infoproduto) ----------------
+# Link do checkout da Hotmart: enquanto estiver vazio, o botão abre o WhatsApp com a mensagem de compra.
+HOTMART_CALENDARIO = ''
+_cal_wa = 'https://wa.me/+5585991043067?text=' + 'Oi!%20Quero%20comprar%20o%20Calend%C3%A1rio%20do%20turismo%202027.'
+_cal_href = HOTMART_CALENDARIO or _cal_wa
+_cal_btn = f'<a class="btn" href="{_cal_href}" target="_blank" rel="noopener">Quero o calendário</a>'
+def _isca_form(origem):
+    return f'<form class="isca" id="isca" action="/api/lista" method="post"><input type="hidden" name="origem" value="{origem}"><label class="isca-campo"><span class="vh">Seu e-mail</span><input name="email" type="email" required autocomplete="email" placeholder="seu@email.com"></label><button class="btn" type="submit">Receber por e-mail</button><small class="isca-ok" role="status" aria-live="polite"></small></form>'
+b = f"""<header class="hero phero cal"><div class="wrap">
+  <div class="rv"><span class="eb">Infoproduto · Edição 2027</span><h1>Quem enche a casa no feriado <span class="l">vendeu o feriado meses antes.</span></h1>
+    <p class="lead">O Calendário do turismo 2027 mostra, mês a mês, o que postar e o que já precisa estar à venda. Para pousadas, hostels e negócios de turismo de todo o Brasil.</p>
+    <div class="pricepill"><b>R$ 29,90</b>pagamento único, acesso imediato</div>
+    <div class="ctas">{_cal_btn}<a class="more" href="#dentro">O que tem dentro</a></div></div>
+  <div class="calcapa rv"><img src="assets/calendario/capa-quadrada.jpg" alt="Capa do Calendário do turismo 2027"></div>
+</div></header>
+<section class="sec dark" id="dentro"><div class="wrap"><div class="c rv"><span class="eb">O que tem dentro</span><h2>17 páginas para planejar o ano inteiro.</h2><p class="lead">PDF em A4, para ler no celular ou imprimir.</p></div>
+<div class="kpis"><div class="kpi glass rv"><b>12</b><span>meses comentados</span></div><div class="kpi glass rv"><b>10</b><span>feriadões com a data para começar a vender</span></div><div class="kpi glass rv"><b>15</b><span>grandes eventos que lotam destinos</span></div><div class="kpi glass rv"><b>10</b><span>destinos com a temporada mês a mês</span></div></div>
+<div class="inc" style="margin-top:28px">
+ <div class="glass rv">{CK}<span><b>Os feriadões de 2027</b><span>Cada um com a data para começar a vender. Réveillon e Carnaval, com 4 a 6 meses de antecedência.</span></span></div>
+ <div class="glass rv">{CK}<span><b>Grandes eventos</b><span>Carnaval, Lollapalooza, São João, Parintins, The Town, GP de Fórmula 1, Réveillon e outros.</span></span></div>
+ <div class="glass rv">{CK}<span><b>Temporada por destino</b><span>Do litoral do Ceará à serra gaúcha e a Alter do Chão, mês a mês.</span></span></div>
+ <div class="glass rv">{CK}<span><b>12 meses comentados</b><span>Datas, clima por região, o que postar, uma legenda pronta e o que vender.</span></span></div>
+</div></div></section>
+<section class="sec deep"><div class="wrap"><div class="c rv"><span class="eb">Por dentro</span><h2>Veja algumas páginas.</h2></div>
+<div class="calpags rv"><figure><img src="assets/calendario/como-usar.jpg" alt="Página Como usar" loading="lazy"><figcaption>Como usar</figcaption></figure><figure><img src="assets/calendario/ano.jpg" alt="Página O ano numa página" loading="lazy"><figcaption>O ano numa página</figcaption></figure><figure><img src="assets/calendario/eventos.jpg" alt="Página Grandes eventos" loading="lazy"><figcaption>Grandes eventos</figcaption></figure><figure><img src="assets/calendario/janeiro.jpg" alt="Página do mês de janeiro" loading="lazy"><figcaption>Um mês por página</figcaption></figure></div></div></section>"""
+b += forwho('Para quem vive de turismo.', [('1','Pousadas, hostels e hotéis','Para vender o feriado antes de ele chegar, sem depender só das plataformas.'),('2','Agências de passeio e escolas','Kite, surf e passeios: saiba quando cada destino enche.'),('3','Restaurantes e beach clubs','Use as datas como gancho de conteúdo o ano inteiro.')])
+b += pricing(offer('Calendário do turismo 2027','O plano do ano, mês a mês.',[('Formato','PDF, 17 páginas'),('Entrega','imediata, pela Hotmart'),('Garantia','7 dias'),('Pagamento','único')],'R$ 29,90','pagamento único','Quero o calendário',_cal_href,solo=True), [('Serve para a minha região?','Sim. Feriados e eventos são nacionais, e cada mês tem o resumo do Nordeste, do Sul e Sudeste e do Norte e Centro-Oeste.'),('Como recebo?','O PDF fica disponível logo depois da compra, na sua área da Hotmart.'),('Posso imprimir?','Sim, é em A4.'),('E se eu não gostar?','Você tem 7 dias de garantia e recebe o valor de volta.')])
+b += f"""<section class="sec light" id="gratis"><div class="wrap"><div class="free glass rv"><div><h3>Comece pelo grátis: Feriados e datas 2027</h3><p>Os 10 feriadões do ano e as 40 datas que movem o turismo no Brasil.</p></div>{_isca_form('feriados-2027')}</div><p class="isca-lgpd rv">Usamos seu e-mail só para enviar o material e novidades da Explore. Você sai da lista quando quiser.</p></div></section>"""
+b += nextstep('Quer que a gente faça por você?', 'Com o Pacote 4 vídeos você grava num dia o conteúdo das datas que importam para o seu negócio.', 'Ver pacote de vídeos', 'conteudo.html')
+page('calendario-2027.html', 'Calendário do turismo 2027, Explore Digital', 'Página de venda de um infoproduto em PDF: calendário do turismo de 2027 para pousadas e negócios de turismo, com capa, páginas de amostra, preço e formulário do material grátis.', b, 'calendario-2027.html')
 
 # ---------------- PORTFÓLIO ----------------
 
