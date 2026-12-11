@@ -93,7 +93,7 @@ def offer_home(name, pt, rows, price, pay, btn, href, hl=False, solo=False, more
 def faq(items):
     return '<div class="faq">' + ''.join(f'<details class="q"{" open" if i==0 else ""}><summary>{q}</summary><p>{a}</p></details>' for i,(q,a) in enumerate(items)) + '</div>'
 
-DATES = [('Pipa, RN','Aberto para captação'),('Cumbuco, CE','Aberto para captação'),('Taíba, CE','Aberto para captação'),('Capão da Canoa, RS','Aberto para captação'),('Porto Alegre, RS','Aberto para captação')]
+DATES = [('Pipa, RN','Dezembro a março'),('Cumbuco, CE','Dezembro a março'),('Taíba, CE','Dezembro a março'),('Capão da Canoa, RS','Dezembro a março'),('Porto Alegre, RS','Dezembro a março')]
 def book(home=False):
     dl = ''.join(f'<div><span>{c}</span><small>{d}</small></div>' for c,d in DATES)
     opts = ''.join(f'<option>{c}</option>' for c,_ in DATES) + '<option>Outra cidade</option>'
@@ -102,7 +102,7 @@ def book(home=False):
     <div class="dl">{dl}<div><span>Sua cidade não está aqui?</span><small>Peça uma data</small></div></div></div>
   <form class="glass rv" id="f"><h3>Verificar disponibilidade</h3>
     <label>Cidade<select name="c">{opts}</select></label>
-    <label>Mês<select name="m"><option>Janeiro</option><option>Fevereiro</option><option>Março</option></select></label>
+    <label>Mês<select name="m"><option>Dezembro</option><option>Janeiro</option><option>Fevereiro</option><option>Março</option></select></label>
     <label>Seu nome<input name="n" required></label>
     <label>WhatsApp<input name="w" required inputmode="tel" placeholder="(85) 9 0000-0000"></label>
     <button class="btn" type="submit">Verificar</button>
