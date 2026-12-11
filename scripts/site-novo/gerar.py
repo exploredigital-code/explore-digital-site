@@ -147,7 +147,6 @@ SITES = [
  ('noworries','No Worries','Pipa (RN) · Hostel e suítes','https://noworries.com.br','Hostel no centro de Pipa para surfistas, aventureiros e nômades digitais. Site com reserva, páginas de quartos e um guia de Pipa que atrai visita pelo Google.',['Site','Reserva direta','Blog e guia local','Social media'],'Site com reserva direta e guia de Pipa'),
  ('trips','Explore Trips','Viagens em grupo e esportes de aventura','https://www.exploretrips.com.br','Comunidade de viagens em grupo. Criamos a marca, o site em três idiomas e as redes sociais, e fazemos a gestão da marca.',['Marca','Site em 3 idiomas','Redes sociais','Gestão da marca'],'Marca, site e redes do zero'),
  ('batevento','Bate Vento','Ilha do Guajirú (CE) · Pousada de kite','','Pousada na Ilha do Guajirú para quem vive de vento. Site institucional com busca de disponibilidade, quartos e guia da região.',['Site institucional','Busca de disponibilidade','4 idiomas'],'Site institucional com busca de disponibilidade'),
- ('looping','Looping','Ilha do Guajirú e Preá (CE) · Escola de kitesurf','','Escola de kite com duas bases. Site em 3 idiomas com escolha da base, cursos, downwinds e reserva pelo WhatsApp.',['Site','Cursos e preços','Duas bases'],'Site para alunos do mundo inteiro'),
  ('tripzkite','Tripz Kite Club','Litoral do Ceará · Escola de kitesurf','','Site institucional otimizado para busca e conversão, com cursos, calendário de kitetrips e reserva.',['Site','Landing page','Calendário de viagens'],'Site com cursos e calendário de kitetrips'),
 ]
 CONT = [
@@ -161,7 +160,7 @@ CONT = [
 
 
 # carrossel de projetos da home: todos os cases com página, 3 por vez no desktop
-FOTO_HOME = {'noworries':'noworries.jpg','tripzkite':'tripzkite.jpg','looping':'looping.jpg'}
+FOTO_HOME = {'noworries':'noworries.jpg','tripzkite':'tripzkite.jpg'}
 def strip_home():
     itens = []
     for img,n,loc,res,d,tags,page_ in CONT:
@@ -361,10 +360,6 @@ DET = {
   stats=[('4','idiomas: PT, EN, ES e FR'),('4,6','nota no Google, mostrada no site'),('2','canais de reserva: motor e WhatsApp'),('0','link para o Booking.com')],
   feats=[('Reserva direta','Barra de datas que leva ao motor de reservas já com check-in, noites e hóspedes.'),('WhatsApp com mensagem pronta','A conversa abre com datas e quarto escolhidos, no idioma do hóspede.'),('Quartos detalhados','Fotos, capacidade e o que tem em cada quarto.'),('Kitesurf e downwind','Página para o público do vento, com a lagoa e as rotas.'),('Restaurante La Famiglia','Página própria com horário e QR code do cardápio.'),('Avaliações reais','Notas do Google e do Booking e depoimentos com a fonte.')],
   integ=['Beds24 (motor de reservas)','WhatsApp','Google Maps (Place ID)','Vimeo','Instagram','Dados estruturados (JSON-LD)','Testes de acessibilidade e LGPD','Vercel']),
- 'looping': dict(
-  stats=[('2','bases: Ilha do Guajirú e Preá'),('3','idiomas: PT, EN e ES'),('40+','países de alunos (dado da escola)'),('1','toque para reservar no WhatsApp')],
-  feats=[('Escolha da base','O aluno escolhe Guajirú ou Preá na entrada e o site lembra da escolha.'),('Cursos e preços','Cada curso com carga horária, nível e valor.'),('Downwinds','Página das expedições com rota e duração.'),('Formulário inteligente','Valida os dados e envia a reserva pronta para o WhatsApp da base certa.'),('Sobre o spot','Vento, lagoa e estrutura de cada base explicados para quem vem de fora.'),('Depoimentos e FAQ','Respostas para as dúvidas que travam a reserva.')],
-  integ=['WhatsApp','Google Maps','Instagram','YouTube','Validação de formulário (Zod)','Next.js','Vercel']),
  'tripzkite': dict(
   stats=[('3','idiomas: PT, EN e ES'),('4','cursos com preço no site'),('2','downwinds no calendário'),('20+','países de alunos (dado da escola)')],
   feats=[('Cursos com preço','Do primeiro voo à evolução guiada, com horas e valor.'),('Calendário de kitetrips','Expedições de downwind com datas, roteiro e perguntas frequentes.'),('Formulário para o WhatsApp','O pedido chega no WhatsApp já organizado.'),('O spot','Por que a lagoa é segura e o vento é constante, em blocos curtos.'),('Galeria e depoimentos','Fotos reais e relatos de alunos.'),('Animações leves','Entrada suave dos blocos, sem pesar no celular.')],

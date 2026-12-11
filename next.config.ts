@@ -105,6 +105,7 @@ const SAIRAM: [from: string, to: string][] = [
   ['/sobre',                         ''],
   // Cases que saíram do portfólio novo.
   ['/portfolio/barraca-do-kite',     '/portfolio'],
+  ['/portfolio/looping',             '/portfolio'],
   ['/portfolio/terra-ventos',        '/portfolio'],
   ['/portfolio/la-duna-beach-club',  '/portfolio'],
 ]
