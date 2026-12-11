@@ -30,6 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/sites',              priority: 0.9, changeFrequency: 'monthly' },
     { path: '/estrategia-90-dias', priority: 0.9, changeFrequency: 'monthly' },
     { path: '/setup-de-abertura',  priority: 0.9, changeFrequency: 'monthly' },
+    { path: '/calendario-2027',    priority: 0.8, changeFrequency: 'monthly' },
     { path: '/portfolio',          priority: 0.8, changeFrequency: 'monthly' },
     { path: '/blog',               priority: 0.7, changeFrequency: 'weekly', ptOnly: true },
   ]

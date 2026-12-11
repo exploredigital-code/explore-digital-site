@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import { Logo } from '@/components/ui/Logo'
 import { useLocale, useTranslations } from 'next-intl'
 import { motion } from 'framer-motion'
@@ -23,11 +24,7 @@ export function BioView() {
   const locale = useLocale()
   const items = t.raw('items') as BioItem[]
 
-  // Mês corrente no idioma do visitante — o card de reserva se atualiza sozinho
-  // todo mês, sem precisar mexer nos arquivos de tradução.
-  const month = new Intl.DateTimeFormat(locale, { month: 'long' }).format(new Date())
-  // `items` vem de t.raw(), que não passa por ICU — a troca aqui é na mão.
-  const withMonth = (s: string) => s.replace('{month}', month)
+  const produtos = t.raw('produtos') as BioItem[]
 
   /**
    * Link interno já sai marcado com a origem.
@@ -44,9 +41,9 @@ export function BioView() {
 
   const hrefFor = (key: string) => {
     switch (key) {
-      case 'solucoes': return comOrigem(`/${locale}`) + '#etapas'
-      case 'portfolio': return comOrigem(`/${locale}/portfolio`)
-      case 'whatsapp': return WA_BASE + encodeURIComponent(t('wa_message_reserva', { month }))
+      case 'calendario': return comOrigem(`/${locale}/calendario-2027`)
+      case 'gratis': return comOrigem(`/${locale}/calendario-2027`) + '#gratis'
+      case 'whatsapp': return WA_BASE + encodeURIComponent(t('wa_message'))
       default: return comOrigem(`/${locale}`)
     }
   }
@@ -84,7 +81,7 @@ export function BioView() {
 
         {/* ── topo ── */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col items-center text-center mb-7"
@@ -113,12 +110,12 @@ export function BioView() {
             quadradinho e calendário são genéricos, não distinguem um item do
             outro e comem largura numa tela de 390px.
 
-            O primeiro tem destaque, mas por borda e não por preenchimento
-            laranja: cheio, ele pesava tanto que os outros dois pareciam
-            desativados. Os três precisam parecer clicáveis. */}
+            Dois links no topo: contato (destaque em laranja cheio, texto verde)
+            e as soluções (o site). Abaixo, os produtos em dois blocos com a
+            capa do PDF. Ordem e destaque a pedido do João (11/12/2026). */}
         <nav id="conteudo" tabIndex={-1} className="flex flex-col gap-2.5">
           {items.map((item, i) => {
-            const destaque = item.key === 'auditoria'
+            const destaque = item.key === 'whatsapp'
             const href = hrefFor(item.key)
             const externo = href.startsWith('http')
 
@@ -126,17 +123,17 @@ export function BioView() {
               <>
                 <span className="flex-1 min-w-0">
                   <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                    <span className="text-[16px] font-bold leading-tight text-menta">
-                      {withMonth(item.title)}
+                    <span className={cn('text-[16px] font-bold leading-tight', destaque ? 'text-verde' : 'text-menta')}>
+                      {item.title}
                     </span>
                     {item.badge && (
-                      <span className="shrink-0 rounded-full bg-verde/60 px-2.5 py-[3px] text-[10px] font-semibold uppercase tracking-[0.06em] text-verde-luz">
-                        {withMonth(item.badge)}
+                      <span className={cn('shrink-0 rounded-full px-2.5 py-[3px] text-[10px] font-semibold uppercase tracking-[0.06em]', destaque ? 'bg-verde text-menta' : 'bg-verde/60 text-verde-luz')}>
+                        {item.badge}
                       </span>
                     )}
                   </span>
                   {item.desc && (
-                    <span className="block text-[13px] leading-snug text-menta-fraca mt-1">
+                    <span className={cn('block text-[13px] leading-snug mt-1', destaque ? 'text-verde' : 'text-menta-fraca')}>
                       {item.desc}
                     </span>
                   )}
@@ -148,14 +145,14 @@ export function BioView() {
               'group flex items-center w-full rounded-2xl px-5 py-4 min-h-[64px]',
               'border transition-all duration-200 active:scale-[0.985]',
               destaque
-                ? 'bg-sol/[0.14] border-sol/55 hover:bg-sol/20 hover:border-sol'
+                ? 'bg-sol border-sol hover:bg-[#EC8B48] hover:border-[#EC8B48]'
                 : 'bg-white/[0.06] border-white/[0.14] hover:bg-white/[0.11] hover:border-white/30'
             )
 
             return (
               <motion.div
                 key={item.key}
-                initial={{ opacity: 0, y: 12 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.12 + i * 0.06, ease: [0.22, 1, 0.36, 1] }}
               >
@@ -173,9 +170,48 @@ export function BioView() {
           })}
         </nav>
 
+        {/* ── produtos: dois blocos com capa ── */}
+        <motion.section
+          initial={false}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-7"
+          aria-labelledby="bio-produtos"
+        >
+          <h2 id="bio-produtos" className="text-[12px] font-semibold uppercase tracking-[0.12em] text-verde-luz mb-3 px-1">
+            {t('produtos_titulo')}
+          </h2>
+          <div className="grid grid-cols-2 gap-2.5">
+            {produtos.map(p => (
+              <Link
+                key={p.key}
+                href={hrefFor(p.key)}
+                className="group flex flex-col rounded-2xl overflow-hidden border border-white/[0.14] bg-white/[0.06] hover:bg-white/[0.11] hover:border-white/30 transition-all duration-200 active:scale-[0.985]"
+              >
+                <Image
+                  sizes="(max-width: 480px) 45vw, 220px"
+                  src={`/site-novo/calendario/capa-bio-${p.key === 'gratis' ? 'feriados' : 'calendario'}.jpg`}
+                  alt=""
+                  width={420}
+                  height={594}
+                  className="w-full aspect-[420/594] object-cover object-top"
+                />
+                <span className="flex flex-col gap-1.5 p-3">
+                  <span className="text-[14px] font-bold leading-tight text-menta [text-wrap:balance]">{p.title}</span>
+                  {p.badge && (
+                    <span className="self-start rounded-full px-2.5 py-[3px] text-[10px] font-semibold uppercase tracking-[0.06em] bg-verde/60 text-verde-luz">
+                      {p.badge}
+                    </span>
+                  )}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </motion.section>
+
         {/* ── rodapé ── */}
         <motion.div
-          initial={{ opacity: 0 }}
+          initial={false}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.55 }}
           className="flex flex-col items-center gap-3.5 mt-7"

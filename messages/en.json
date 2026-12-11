@@ -76,27 +76,34 @@
   },
   "bio": {
     "meta_title": "Explore Digital · Links",
-    "meta_description": "Solutions, portfolio and contact for Explore Digital. Websites, video and automation for local businesses.",
+    "meta_description": "2027 Tourism Calendar, free guide, video package, solutions and portfolio from Explore Digital.",
     "handle": "@somosexplore",
-    "tagline": "Marketing for hospitality and experiences.",
+    "tagline": "Websites, video and strategy for local businesses.",
     "items": [
       {
-        "key": "solucoes",
-        "title": "Solutions and prices",
-        "desc": "Websites, video, strategy and setup, with fixed prices."
-      },
-      {
-        "key": "portfolio",
-        "title": "What we have delivered",
-        "desc": "Brands, websites and content for clients in Ceará and Rio Grande do Norte"
-      },
-      {
         "key": "whatsapp",
-        "title": "Talk to us",
-        "badge": "{month} schedule"
+        "title": "Talk to us"
+      },
+      {
+        "key": "solucoes",
+        "title": "See our solutions",
+        "desc": "Websites, content, strategy and setup"
       }
     ],
-    "wa_message_reserva": "Hi! I'd like to book an Explore service for {month}. Could you share your availability?",
-    "rights": "All rights reserved"
+    "rights": "All rights reserved",
+    "produtos_titulo": "Products",
+    "produtos": [
+      {
+        "key": "calendario",
+        "title": "2027 Tourism Calendar",
+        "badge": "R$ 29.90"
+      },
+      {
+        "key": "gratis",
+        "title": "2027 holidays and dates",
+        "badge": "Free"
+      }
+    ],
+    "wa_message": "Hi! I found you on Instagram and want to talk to Explore."
   }
 }

@@ -20,6 +20,10 @@
   "titulo": "Setup de abertura, Explore Digital"
  },
  {
+  "pagina": "calendario-2027",
+  "titulo": "Calendário do turismo 2027, Explore Digital"
+ },
+ {
   "pagina": "portfolio",
   "titulo": "Portfólio, Explore Digital"
  },
@@ -37,11 +41,6 @@
   "pagina": "portfolio-bate-vento",
   "titulo": "Bate Vento · Explore Digital",
   "descricao": "Pousada na Ilha do Guajirú para quem vive de vento. Site institucional com busca de disponibilidade, quartos e guia da região."
- },
- {
-  "pagina": "portfolio-looping",
-  "titulo": "Looping · Explore Digital",
-  "descricao": "Escola de kite com duas bases. Site em 3 idiomas com escolha da base, cursos, downwinds e reserva pelo WhatsApp."
  },
  {
   "pagina": "portfolio-tripz-kite-club",

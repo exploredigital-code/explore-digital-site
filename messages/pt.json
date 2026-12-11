@@ -76,27 +76,34 @@
   },
   "bio": {
     "meta_title": "Explore Digital · Links",
-    "meta_description": "Soluções, portfólio e atendimento da Explore Digital. Site, vídeo e automação para negócio local.",
+    "meta_description": "Calendário do turismo 2027, material grátis, pacote de vídeos, soluções e portfólio da Explore Digital.",
     "handle": "@somosexplore",
-    "tagline": "Marketing para hotelaria e experiências.",
+    "tagline": "Site, vídeo e estratégia para negócio local.",
     "items": [
       {
-        "key": "solucoes",
-        "title": "Soluções e preços",
-        "desc": "Site, vídeo, estratégia e setup, com preço fechado."
-      },
-      {
-        "key": "portfolio",
-        "title": "O que a gente já entregou",
-        "desc": "Marcas, sites e conteúdo de clientes no CE e no RN"
-      },
-      {
         "key": "whatsapp",
-        "title": "Falar com a gente",
-        "badge": "Agenda de {month}"
+        "title": "Fale com a gente"
+      },
+      {
+        "key": "solucoes",
+        "title": "Conheça nossas soluções",
+        "desc": "Sites, conteúdo, estratégia e setup"
       }
     ],
-    "wa_message_reserva": "Olá! Quero reservar um serviço da Explore para {month}. Podem me passar a disponibilidade da agenda?",
-    "rights": "Todos os direitos reservados"
+    "rights": "Todos os direitos reservados",
+    "produtos_titulo": "Produtos",
+    "produtos": [
+      {
+        "key": "calendario",
+        "title": "Calendário do turismo 2027",
+        "badge": "R$ 29,90"
+      },
+      {
+        "key": "gratis",
+        "title": "Feriados e datas 2027",
+        "badge": "Grátis"
+      }
+    ],
+    "wa_message": "Olá! Vim pelo Instagram e quero falar com a Explore."
   }
 }

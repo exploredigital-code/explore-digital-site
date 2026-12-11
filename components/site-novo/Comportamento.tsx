@@ -6,10 +6,10 @@ import { useLocale } from 'next-intl'
 
 const WA = 'https://wa.me/+5585991043067?text='
 
-const TXT: Record<string, { pedido: string; cidade: string; mes: string; nome: string; whats: string; enviado: string; banner: string; reel: string; lista_ok: string; lista_erro: string; lista_wa: string }> = {
-  pt: { pedido: 'Oi! Quero verificar disponibilidade para o pacote de 4 vídeos.', cidade: 'Cidade', mes: 'Mês', nome: 'Nome', whats: 'WhatsApp', enviado: 'Abrindo o WhatsApp', banner: 'Banner', reel: 'Reel', lista_ok: 'Pronto! O calendário chega no seu e-mail.', lista_erro: 'Não deu certo agora. Tente de novo em instantes.', lista_wa: 'Oi! Quero receber o Calendário do turismo 2027.' },
-  en: { pedido: 'Hi! I want to check availability for the 4-video package.', cidade: 'City', mes: 'Month', nome: 'Name', whats: 'WhatsApp', enviado: 'Opening WhatsApp', banner: 'Banner', reel: 'Reel', lista_ok: 'Done! The calendar is on its way to your inbox.', lista_erro: 'That did not work. Please try again in a moment.', lista_wa: 'Hi! I would like to get the 2027 Tourism Calendar.' },
-  es: { pedido: '¡Hola! Quiero consultar disponibilidad para el paquete de 4 videos.', cidade: 'Ciudad', mes: 'Mes', nome: 'Nombre', whats: 'WhatsApp', enviado: 'Abriendo WhatsApp', banner: 'Banner', reel: 'Reel', lista_ok: '¡Listo! El calendario llega a tu correo.', lista_erro: 'No funcionó ahora. Inténtalo de nuevo en un momento.', lista_wa: '¡Hola! Quiero recibir el Calendario del turismo 2027.' },
+const TXT: Record<string, { pedido: string; cidade: string; mes: string; nome: string; whats: string; enviado: string; banner: string; reel: string; lista_ok: string; lista_erro: string; lista_wa: string; lista_baixar: string }> = {
+  pt: { pedido: 'Oi! Quero verificar disponibilidade para o pacote de 4 vídeos.', cidade: 'Cidade', mes: 'Mês', nome: 'Nome', whats: 'WhatsApp', enviado: 'Abrindo o WhatsApp', banner: 'Banner', reel: 'Reel', lista_ok: 'Pronto! O material também vai para o seu e-mail.', lista_baixar: 'Baixar agora', lista_erro: 'Não deu certo agora. Tente de novo em instantes.', lista_wa: 'Oi! Quero receber o material grátis Feriados e datas 2027.' },
+  en: { pedido: 'Hi! I want to check availability for the 4-video package.', cidade: 'City', mes: 'Month', nome: 'Name', whats: 'WhatsApp', enviado: 'Opening WhatsApp', banner: 'Banner', reel: 'Reel', lista_ok: 'Done! The guide is also on its way to your inbox.', lista_baixar: 'Download now', lista_erro: 'That did not work. Please try again in a moment.', lista_wa: 'Hi! I would like to get the free 2027 holidays and dates guide.' },
+  es: { pedido: '¡Hola! Quiero consultar disponibilidad para el paquete de 4 videos.', cidade: 'Ciudad', mes: 'Mes', nome: 'Nombre', whats: 'WhatsApp', enviado: 'Abriendo WhatsApp', banner: 'Banner', reel: 'Reel', lista_ok: '¡Listo! El material también llega a tu correo.', lista_baixar: 'Descargar ahora', lista_erro: 'No funcionó ahora. Inténtalo de nuevo en un momento.', lista_wa: '¡Hola! Quiero recibir el material gratis Feriados y fechas 2027.' },
 }
 
 /**
@@ -27,10 +27,18 @@ export function Comportamento() {
     const limpar: (() => void)[] = []
     const raiz = document.querySelector('main.sn')
     if (!raiz) return
-    document.documentElement.classList.add('js')
-
-    // Aparição dos blocos
+    // Aparição dos blocos.
+    //
+    // O HTML chega pronto e visível do servidor. Se a classe `js` entrasse
+    // antes de marcar o que já está na tela, tudo sumiria no momento em que
+    // o JavaScript termina de carregar e voltaria com o fade: na primeira
+    // visita, com a rede lenta, isso parecia o site travado. Por isso o que
+    // já está à vista recebe `in` primeiro, e só o que está abaixo da dobra
+    // (que ninguém viu ainda) fica escondido para aparecer na rolagem.
     const els = raiz.querySelectorAll<HTMLElement>('.rv')
+    const altura = window.innerHeight
+    els.forEach(el => { if (el.getBoundingClientRect().top < altura) el.classList.add('in') })
+    document.documentElement.classList.add('js')
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(es => es.forEach(x => {
         if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target) }
@@ -209,7 +217,15 @@ export function Comportamento() {
           }
           if (!r.ok) throw new Error(String(r.status))
           isca.reset()
-          if (aviso) aviso.textContent = t.lista_ok
+          if (aviso) {
+            // além do e-mail, o PDF grátis já fica disponível para baixar
+            aviso.textContent = t.lista_ok + ' '
+            const a = document.createElement('a')
+            a.href = '/site-novo/materiais/feriados-2027-gratis.pdf'
+            a.download = ''
+            a.textContent = t.lista_baixar
+            aviso.appendChild(a)
+          }
         } catch {
           if (aviso) aviso.textContent = t.lista_erro
         } finally {
