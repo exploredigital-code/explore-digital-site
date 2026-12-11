@@ -27,10 +27,18 @@ export function Comportamento() {
     const limpar: (() => void)[] = []
     const raiz = document.querySelector('main.sn')
     if (!raiz) return
-    document.documentElement.classList.add('js')
-
-    // Aparição dos blocos
+    // Aparição dos blocos.
+    //
+    // O HTML chega pronto e visível do servidor. Se a classe `js` entrasse
+    // antes de marcar o que já está na tela, tudo sumiria no momento em que
+    // o JavaScript termina de carregar e voltaria com o fade: na primeira
+    // visita, com a rede lenta, isso parecia o site travado. Por isso o que
+    // já está à vista recebe `in` primeiro, e só o que está abaixo da dobra
+    // (que ninguém viu ainda) fica escondido para aparecer na rolagem.
     const els = raiz.querySelectorAll<HTMLElement>('.rv')
+    const altura = window.innerHeight
+    els.forEach(el => { if (el.getBoundingClientRect().top < altura) el.classList.add('in') })
+    document.documentElement.classList.add('js')
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(es => es.forEach(x => {
         if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target) }

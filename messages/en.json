@@ -85,22 +85,25 @@
         "title": "Talk to us"
       },
       {
-        "key": "produtos",
-        "title": "Products",
+        "key": "solucoes",
+        "title": "See our solutions",
         "desc": "Websites, content, strategy and setup"
+      }
+    ],
+    "rights": "All rights reserved",
+    "produtos_titulo": "Products",
+    "produtos": [
+      {
+        "key": "calendario",
+        "title": "2027 Tourism Calendar",
+        "badge": "R$ 29.90"
       },
       {
         "key": "gratis",
         "title": "2027 holidays and dates",
         "badge": "Free"
-      },
-      {
-        "key": "calendario",
-        "title": "2027 Tourism Calendar",
-        "badge": "R$ 29.90"
       }
     ],
-    "wa_message_reserva": "Hi! I'd like to book an Explore service for {month}. Could you share your availability?",
-    "rights": "All rights reserved"
+    "wa_message": "Hi! I found you on Instagram and want to talk to Explore."
   }
 }

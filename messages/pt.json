@@ -85,22 +85,25 @@
         "title": "Fale com a gente"
       },
       {
-        "key": "produtos",
-        "title": "Produtos",
+        "key": "solucoes",
+        "title": "Conheça nossas soluções",
         "desc": "Sites, conteúdo, estratégia e setup"
+      }
+    ],
+    "rights": "Todos os direitos reservados",
+    "produtos_titulo": "Produtos",
+    "produtos": [
+      {
+        "key": "calendario",
+        "title": "Calendário do turismo 2027",
+        "badge": "R$ 29,90"
       },
       {
         "key": "gratis",
         "title": "Feriados e datas 2027",
         "badge": "Grátis"
-      },
-      {
-        "key": "calendario",
-        "title": "Calendário do turismo 2027",
-        "badge": "R$ 29,90"
       }
     ],
-    "wa_message_reserva": "Olá! Quero reservar um serviço da Explore para {month}. Podem me passar a disponibilidade da agenda?",
-    "rights": "Todos os direitos reservados"
+    "wa_message": "Olá! Vim pelo Instagram e quero falar com a Explore."
   }
 }
