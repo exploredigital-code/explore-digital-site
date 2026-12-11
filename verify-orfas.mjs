@@ -39,7 +39,8 @@ const cita = (ns, chave, onde) => {
   (citadas[ns] ??= new Map()).set(chave, (citadas[ns].get(chave) ?? new Set()).add(onde))
 }
 
-const servicosTs = fs.readFileSync('data/services.ts', 'utf8')
+// services.ts saiu com o site novo (dez/2026); sem ele, as regras abaixo não acham nada.
+const servicosTs = fs.existsSync('data/services.ts') ? fs.readFileSync('data/services.ts', 'utf8') : ''
 const grupos = [...servicosTs.matchAll(/GRUPO_ORDER: Grupo\[\] = \[([^\]]+)\]/g)]
   .flatMap(m => [...m[1].matchAll(/'([\w-]+)'/g)].map(x => x[1]))
 const slugsMensais = [...servicosTs.matchAll(/slug: '([\w-]+)',[\s\S]{0,400}?period: 'monthly'/g)].map(m => m[1])

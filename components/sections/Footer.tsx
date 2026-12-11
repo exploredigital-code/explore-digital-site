@@ -20,46 +20,55 @@ export function Footer() {
   const isHome = pathname === `/${localePrefix}` || pathname === `/${localePrefix}/`
   const homeHref = (anchor: string) => (isHome ? anchor : `/${localePrefix}${anchor}`)
 
-  const links = [
-    { href: `/${localePrefix}/portfolio`, label: nav('portfolio') },
-    { href: `/${localePrefix}/servicos`,  label: nav('servicos') },
-    { href: `/${localePrefix}/sobre`,     label: nav('about') },
-    { href: `/${localePrefix}/blog`,      label: 'Blog' },
-    { href: `/${localePrefix}/carreiras`,     label: nav('work') },
-    { href: homeHref('#contact'),         label: nav('contact') },
+  const solucoes = [
+    { href: `/${localePrefix}/conteudo`, label: nav('conteudo') },
+    { href: `/${localePrefix}/sites`,     label: nav('sites') },
+    { href: `/${localePrefix}/estrategia-90-dias`,       label: nav('estrategia') },
+    { href: `/${localePrefix}/setup-de-abertura`,          label: nav('setup') },
   ]
 
+  // "Sobre" e "Blog" saíram do menu e ficam aqui.
+  const links = [
+    { href: `/${localePrefix}/portfolio`, label: nav('portfolio') },
+    { href: `/${localePrefix}#sobre`,     label: nav('about') },
+    { href: `/${localePrefix}/blog`,      label: nav('blog') },
+  ]
+
+  const coluna = (titulo: string, itens: { href: string; label: string }[]) => (
+    <div>
+      <div className="text-[11px] font-bold tracking-[0.18em] uppercase text-menta-fraca mb-5">
+        {titulo}
+      </div>
+      <ul className="flex flex-col gap-3">
+        {itens.map(link => (
+          <li key={link.href}>
+            <a
+              href={link.href}
+              className="text-[14px] text-menta-fraca hover:text-menta transition-colors duration-200"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+
   return (
-    <footer className="bg-[#0F2018] border-t border-white/[0.06]">
+    <footer className="bg-verde-rodape border-t border-white/[0.06]">
       <div className="max-w-screen-xl mx-auto px-6 sm:px-10 lg:px-16 py-16">
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-14">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-12 mb-14">
           {/* Brand */}
-          <div className="md:col-span-1">
+          <div className="col-span-2 md:col-span-1">
             <Logo className="mb-5 opacity-90" />
             <p className="text-[14px] text-menta-fraca leading-[1.75] max-w-[260px]">
               {t('tagline')}
             </p>
           </div>
 
-          {/* Navigation */}
-          <div>
-            <div className="text-[11px] font-bold tracking-[0.18em] uppercase text-menta-fraca mb-5">
-              {t('nav_title')}
-            </div>
-            <ul className="flex flex-col gap-3">
-              {links.map(link => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className="text-[14px] text-menta-fraca hover:text-white/80 transition-colors duration-200"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {coluna(t('produtos_title'), solucoes)}
+          {coluna(t('explore_title'), links)}
 
           {/* Social + Contact */}
           <div>

@@ -13,15 +13,10 @@ const BASE = 'http://localhost:3000'
 const linha = (n, v) => console.log('  ' + String(n).padEnd(44) + v)
 
 const rotas = [
-  '/pt', '/pt/servicos', '/pt/portfolio', '/pt/sobre', '/pt/carreiras',
-  '/pt/consultoria', '/pt/consultoria/obrigado', '/pt/obrigado',
-  '/pt/plano-de-acao', '/pt/bio', '/pt/blog',
-  '/pt/servicos/producao-conteudo', '/pt/servicos/gestao-de-trafego',
-  '/pt/servicos/cobertura-de-evento', '/pt/servicos/fotografia',
-  // As duas de web entram porque sao as unicas do catalogo que mostram preco,
-  // e uma guarda de preco que nao visita a pagina com preco nao guarda nada.
-  '/pt/servicos/website-institucional', '/pt/servicos/landing-page',
-  '/pt/portfolio/villa-conduru',
+  // Site novo (dez/2026)
+  '/pt', '/pt/conteudo', '/pt/sites', '/pt/estrategia-90-dias', '/pt/setup-de-abertura',
+  '/pt/portfolio', '/pt/portfolio/villa-conduru', '/pt/portfolio/bate-vento',
+  '/pt/obrigado', '/pt/bio', '/pt/blog',
 ]
 
 const b = await chromium.launch()

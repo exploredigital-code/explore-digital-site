@@ -3,8 +3,9 @@ import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, getTranslations } from 'next-intl/server'
 import { WhatsAppFloat } from '@/components/ui/WhatsAppFloat'
 import { SITE_URL } from '@/lib/site'
-import { quanta, satoshi } from '@/lib/fonts'
+import { quanta, satoshi, inter } from '@/lib/fonts'
 import '../globals.css'
+import '../site-novo.css'
 
 interface Props {
   children: React.ReactNode
@@ -48,7 +49,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   //
   // Fonte, preconnect e o resto entram por next/font e pela metadata.
   return (
-    <html lang={locale} className={`${quanta.variable} ${satoshi.variable} scroll-smooth`}>
+    <html lang={locale} className={`${quanta.variable} ${satoshi.variable} ${inter.variable} scroll-smooth`}>
       <body>
         <NextIntlClientProvider messages={messages}>
           {children}

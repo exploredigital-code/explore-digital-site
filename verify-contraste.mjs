@@ -25,10 +25,10 @@ import { chromium, devices } from 'playwright'
 const BASE = process.env.BASE ?? 'http://localhost:3000'
 
 const PADRAO = [
-  'pt', 'pt/servicos', 'pt/portfolio', 'pt/sobre', 'pt/plano-de-acao',
-  'pt/consultoria', 'pt/blog', 'pt/carreiras',
-  'pt/servicos/website-institucional', 'pt/servicos/landing-page',
-  'pt/servicos/producao-conteudo', 'pt/servicos/fotografia',
+  // Site novo (dez/2026)
+  'pt', 'pt/conteudo', 'pt/sites', 'pt/estrategia-90-dias', 'pt/setup-de-abertura',
+  'pt/portfolio', 'pt/portfolio/no-worries', 'pt/portfolio/cabare-du-vento',
+  'en', 'es/sites', 'pt/blog', 'pt/bio',
 ]
 
 const rotas = process.argv.slice(2).length ? process.argv.slice(2) : PADRAO
