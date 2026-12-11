@@ -169,7 +169,7 @@ def strip_home():
         vid = f'<span class="pv">{ic("play")}{nv} vídeos</span>' if nv else ''
         out += f'<a class="pcard glass" href="case-{k}.html"><div class="pic">{pic}<span class="pt">{tipo}</span>{vid}</div><div class="bd"><span class="loc">{loc}</span><h3>{n}</h3><p>{linha}</p><span class="more">Ver o projeto</span></div></a>'
     return out
-REELS4 = [('villaconduru.jpg','Hospedagem','center'),('comida.jpg','Gastronomia','center'),('tripzkite.jpg','Pessoas','35% center'),('noworries.jpg','Destino','center')]
+REELS4 = [('villaconduru.jpg','Hospedagem','center'),('comida.jpg','Gastronomia','center'),('tripzkite.jpg','Depoimentos','35% center'),('noworries.jpg','Destino','center')]
 def reels4(cls, tag=True):
     r = ''.join(f'<div class="reel pic"><img src="assets/{f}" alt="" style="object-position:{pos}">' + (f'<span class="tagr">{t}</span>' if tag else '') + '</div>' for f,t,pos in REELS4)
     return f'<div class="{cls}">{r}</div>'
