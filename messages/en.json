@@ -8,8 +8,14 @@
     "menu_open": "Open menu",
     "menu_close": "Close menu",
     "consultoria": "Free Audit",
-    "servicos": "Services",
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "conteudo": "Content",
+    "sites": "Websites",
+    "estrategia": "Strategy",
+    "setup": "Setup",
+    "falar": "Talk to Explore",
+    "idioma": "Language",
+    "wa_msg": "Hi! I found Explore's website and want to talk about my business."
   },
   "process": {
     "eyebrow": "How it works",
@@ -628,10 +634,11 @@
     "quote_placeholder": "Space for a real client testimonial, with name, role and business. Short and specific, about what changed in the operation."
   },
   "footer": {
-    "tagline": "Hospitality marketing on the coast of Ceará and Rio Grande do Norte. Direct bookings, not dependence on OTAs.",
-    "nav_title": "Navigation",
+    "tagline": "Born in Ceará. Now working with businesses all over Brazil.",
     "social_title": "Social Media",
-    "copyright": "All rights reserved."
+    "copyright": "All rights reserved.",
+    "produtos_title": "Solutions",
+    "explore_title": "Explore"
   },
   "meta": {
     "site_title": "Explore Digital · Hospitality marketing in Ceará and Rio Grande do Norte",

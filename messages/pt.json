@@ -8,8 +8,14 @@
     "menu_open": "Abrir menu",
     "menu_close": "Fechar menu",
     "consultoria": "Auditoria Gratuita",
-    "servicos": "Serviços",
-    "skip": "Pular para o conteúdo"
+    "skip": "Pular para o conteúdo",
+    "conteudo": "Conteúdo",
+    "sites": "Sites",
+    "estrategia": "Estratégia",
+    "setup": "Setup",
+    "falar": "Falar com a Explore",
+    "idioma": "Idioma",
+    "wa_msg": "Oi! Vim pelo site da Explore e quero conversar sobre o meu negócio."
   },
   "process": {
     "eyebrow": "Como funciona",
@@ -628,10 +634,11 @@
     "ok_home": "Voltar ao início"
   },
   "footer": {
-    "tagline": "Marketing para hotelaria no litoral do Ceará e do Rio Grande do Norte. Reservas diretas, não dependência de OTAs.",
-    "nav_title": "Navegação",
+    "tagline": "Nascida no Ceará. Hoje atende negócios em todo o Brasil.",
     "social_title": "Redes Sociais",
-    "copyright": "Todos os direitos reservados."
+    "copyright": "Todos os direitos reservados.",
+    "produtos_title": "Soluções",
+    "explore_title": "Explore"
   },
   "meta": {
     "site_title": "Explore Digital · Marketing para hotelaria no Ceará e Rio Grande do Norte",
