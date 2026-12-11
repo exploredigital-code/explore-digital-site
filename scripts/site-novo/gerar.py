@@ -211,9 +211,9 @@ home = f'''
   </div></div></section>
 
 <section class="sec dark" id="videos"><div class="orb" style="width:600px;height:600px;background:var(--medio);right:-200px;top:-100px;opacity:.6"></div><div class="wrap">
-  <div class="vid"><div class="rv"><span class="eb">Conteúdo · Pacote 4 vídeos</span><h2>Um dia de gravação.<br>Quatro vídeos que vendem o seu lugar.</h2>
-      <p class="lead">Roteiro antes, captação no seu negócio, edição e entrega pronta para postar. Sem contrato. Se gostar, repete no mês seguinte.</p>
-      <div class="specs"><div class="glass"><b>4</b><span>vídeos verticais editados</span></div><div class="glass"><b>1</b><span>dia de captação</span></div><div class="glass"><b>4</b><span>roteiros aprovados antes</span></div><div class="glass"><b>0</b><span>mensalidade</span></div></div>
+  <div class="vid"><div class="rv"><span class="eb">Conteúdo · Pacote 4 vídeos</span><h2>1 dia de gravação.<br>4 conteúdos que vendem <span class="l">a experiência do seu lugar.</span></h2>
+      <p class="lead">Sem contrato e sem mensalidade. Se gostar, repete no mês seguinte.</p>
+      <div class="specs passos"><div class="glass"><b>1</b><span><strong>Roteiro</strong>Você aprova os 4 roteiros antes</span></div><div class="glass"><b>2</b><span><strong>Captação</strong>Um dia de gravação no seu negócio</span></div><div class="glass"><b>3</b><span><strong>Edição</strong>Vídeos verticais para Reels e TikTok</span></div><div class="glass"><b>4</b><span><strong>Entrega</strong>Os 4 conteúdos prontos para postar</span></div></div>
       <div class="ctas" style="justify-content:flex-start"><a class="btn" href="conteudo.html#datas">Ver destinos</a><a class="more" href="conteudo.html">Conhecer o pacote</a></div></div>
     {reels4('reels q4 rv')}</div>
   {book(home=True)}

@@ -372,3 +372,8 @@ h1,h2,h3{font-family:inherit}
 .setupt .cmpt tr.tot th,.setupt .cmpt tr.tot td{border-top:1px solid var(--luz);color:#fff;font-weight:600;font-size:17px}
 .setupt .cmpt thead th:first-child{text-align:left}
 .isca input{border-color:rgba(27,48,37,.28)}.isca input::placeholder{color:rgba(27,48,37,.6)}
+.specs.passos div{display:flex;gap:14px;align-items:flex-start}
+.specs.passos b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:15px;background:rgba(169,205,178,.18);border:1px solid var(--gb);color:var(--luz)}
+.specs.passos strong{display:block;color:#fff;font-size:16px;font-weight:600;margin-bottom:2px}
+.dark h2 .l,.deep h2 .l{color:var(--luz)}.light h2 .l{color:var(--medio)}
+@media(max-width:620px){.specs.passos{grid-template-columns:minmax(0,1fr)}}

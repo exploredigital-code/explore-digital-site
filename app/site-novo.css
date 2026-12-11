@@ -359,3 +359,9 @@ html{scroll-behavior:auto}}
 .sn .setupt .cmpt thead th:first-child{text-align:left}
 .sn .isca input{border-color:rgba(27,48,37,.28)}
 .sn .isca input::placeholder{color:rgba(27,48,37,.6)}
+.sn .specs.passos div{display:flex;gap:14px;align-items:flex-start}
+.sn .specs.passos b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:15px;background:rgba(169,205,178,.18);border:1px solid var(--gb);color:var(--luz)}
+.sn .specs.passos strong{display:block;color:#fff;font-size:16px;font-weight:600;margin-bottom:2px}
+.sn .dark h2 .l,.sn .deep h2 .l{color:var(--luz)}
+.sn .light h2 .l{color:var(--medio)}
+@media(max-width:620px){.sn .specs.passos{grid-template-columns:minmax(0,1fr)}}
