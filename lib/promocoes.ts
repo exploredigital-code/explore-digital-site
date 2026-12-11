@@ -25,14 +25,14 @@ export const CAMPANHAS: Campanha[] = [
   {
     id: 'agenda-jan-fev-2027',
     inicio: '2026-12-01',
-    fim: '2027-02-19',
+    fim: '2027-03-31',
     texto: {
-      pt: 'Agenda de captação de janeiro e fevereiro aberta: Taíba, Cumbuco, Floripa, Capão, Porto Alegre e São Paulo.',
-      en: 'January and February filming schedule open: Taíba, Cumbuco, Floripa, Capão, Porto Alegre and São Paulo.',
-      es: 'Agenda de grabación de enero y febrero abierta: Taíba, Cumbuco, Floripa, Capão, Porto Alegre y São Paulo.',
+      pt: 'Agenda de captação de dezembro a março: Pipa, Cumbuco, Taíba, Capão da Canoa e Porto Alegre.',
+      en: 'Filming schedule, December to March: Pipa, Cumbuco, Taíba, Capão da Canoa and Porto Alegre.',
+      es: 'Agenda de grabación de diciembre a marzo: Pipa, Cumbuco, Taíba, Capão da Canoa y Porto Alegre.',
     },
     link: '/conteudo#datas',
-    chamada: { pt: 'Ver datas', en: 'See dates', es: 'Ver fechas' },
+    chamada: { pt: 'Ver destinos', en: 'See destinations', es: 'Ver destinos' },
   },
 ]
 

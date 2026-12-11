@@ -29,6 +29,6 @@ export function metadataDe(pagina: string, locale: string, caminho: string, fall
   return {
     ...(m ? { title: m.titulo, description: m.descricao } : {}),
     alternates: { canonical: canonical(locale, caminho), languages: languageAlternates(caminho) },
-    openGraph: m ? { title: m.titulo, description: m.descricao, siteName: 'Explore Digital', locale } : undefined,
+    openGraph: m ? { title: m.titulo, description: m.descricao, siteName: 'Explore Digital', locale, images: ['/site-novo/hero.jpg'] } : undefined,
   }
 }

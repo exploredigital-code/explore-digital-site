@@ -23,11 +23,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: t('og_title'),
       description: t('og_description'),
-      images: ['/images/logo.png'],
+      images: ['/site-novo/hero.jpg'],
       siteName: 'Explore Digital',
       locale,
     },
     twitter: { card: 'summary_large_image' },
+    // Search Console: o código da tag HTML vai na variável da Vercel
+    // GOOGLE_SITE_VERIFICATION (só o valor de content="...").
+    ...(process.env.GOOGLE_SITE_VERIFICATION
+      ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+      : {}),
     // ATENÇÃO: não declarar `alternates.canonical` aqui. Metadata de layout é
     // herdada por toda página filha que não sobrescreve — um canonical fixo
     // fazia os 60 posts do blog, os 13 serviços e os cases se declararem

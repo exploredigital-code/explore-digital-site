@@ -321,3 +321,47 @@ html{scroll-behavior:auto}}
 .sn .bp b{white-space:nowrap}
 @media(max-width:940px){.sn .reels.q4{margin:0 auto}}
 @media(max-width:620px){.sn .reels4 .tagr{font-size:10px;padding:4px 7px;left:6px;bottom:6px}}
+.sn .devices[data-viewer]{cursor:zoom-in;display:block}
+.sn .devices[data-viewer]:focus-visible{outline:2px solid var(--luz);outline-offset:8px;border-radius:20px}
+.sn .vtip{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;color:#fff;opacity:0;transition:opacity .25s;pointer-events:none;z-index:3}
+.sn .devices[data-viewer]:hover .vtip,.sn .devices[data-viewer]:focus-visible .vtip{opacity:1}
+.sn .vopen{background:none;border:0;cursor:pointer;font:inherit}
+.sn .viewer{width:min(1240px,96vw);height:min(94vh,980px);max-width:none;max-height:none;padding:0;border:1px solid var(--gb);border-radius:28px;background:rgba(18,32,25,.92);backdrop-filter:blur(24px);color:#fff;overflow:hidden}
+.sn .viewer[open]{display:flex;flex-direction:column}
+.sn .viewer::backdrop{background:rgba(10,20,15,.7);backdrop-filter:blur(6px)}
+.sn .vbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;border-bottom:1px solid var(--gb)}
+.sn .vnome{font-weight:600;font-size:15px;color:var(--sub);flex:1;text-align:center}
+.sn .vseg{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--glass);border:1px solid var(--gb)}
+.sn .vseg button{border:0;background:none;color:var(--sub);font:inherit;font-size:14px;font-weight:600;padding:8px 16px;border-radius:999px;cursor:pointer}
+.sn .vseg button[aria-pressed=true]{background:var(--menta);color:var(--verde)}
+.sn .vclose{width:40px;height:40px;border-radius:50%;border:1px solid var(--gb);background:var(--glass);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.sn .vstage{flex:1;min-height:0;display:flex;justify-content:center;padding:18px 18px 6px}
+.sn .vframe{display:flex;flex-direction:column;background:#0d1712;border:1px solid var(--gb);box-shadow:0 40px 90px rgba(0,0,0,.5);min-height:0}
+.sn .vframe.d{width:100%;border-radius:16px;padding:8px}
+.sn .vframe.m{width:min(400px,100%);border-radius:40px;padding:10px}
+.sn .vframe.m .lbar{display:none}
+.sn .vscroll{flex:1;min-height:0;overflow-y:auto;border-radius:8px;background:#fff;overscroll-behavior:contain}
+.sn .vframe.m .vscroll{border-radius:30px;scrollbar-width:none}
+.sn .vscroll img{display:block;width:100%;height:auto}
+.sn .vhint{text-align:center;font-size:13px;color:var(--sub);padding:8px 0 14px}
+@media(max-width:700px){.sn .viewer{width:100vw;height:100dvh;border-radius:0}
+.sn .vnome{display:none}
+.sn .vstage{padding:10px}}
+.sn .isca{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sn .isca input{min-height:48px;min-width:min(260px,100%);padding:0 18px;border-radius:999px;border:1px solid var(--inkl);background:#fff;color:var(--ink);font:inherit;font-size:16px}
+.sn .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sn .isca-ok{flex-basis:100%;font-size:14px;color:var(--inks);min-height:1em}
+.sn .isca-lgpd{font-size:13px;color:var(--inks);margin-top:10px;text-align:center}
+.sn .setupt{max-width:760px;margin-left:auto;margin-right:auto}
+.sn .setupt .cmpt td{text-align:right;white-space:nowrap}
+.sn .setupt .cmpt thead th:last-child{text-align:right}
+.sn .setupt .cmpt tr.tot th,.sn .setupt .cmpt tr.tot td{border-top:1px solid var(--luz);color:#fff;font-weight:600;font-size:17px}
+.sn .setupt .cmpt thead th:first-child{text-align:left}
+.sn .isca input{border-color:rgba(27,48,37,.28)}
+.sn .isca input::placeholder{color:rgba(27,48,37,.6)}
+.sn .specs.passos div{display:flex;gap:14px;align-items:flex-start}
+.sn .specs.passos b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:15px;background:rgba(169,205,178,.18);border:1px solid var(--gb);color:var(--luz)}
+.sn .specs.passos strong{display:block;color:#fff;font-size:16px;font-weight:600;margin-bottom:2px}
+.sn .dark h2 .l,.sn .deep h2 .l{color:var(--luz)}
+.sn .light h2 .l{color:var(--medio)}
+@media(max-width:620px){.sn .specs.passos{grid-template-columns:minmax(0,1fr)}}
