@@ -190,7 +190,7 @@ export function BioView() {
               >
                 <Image
                   sizes="(max-width: 480px) 45vw, 220px"
-                  src={`/site-novo/calendario/capa-bio-${p.key === 'gratis' ? 'feriados' : 'calendario'}.jpg`}
+                  src={`/site-novo/calendario/capa-bio-${p.key === 'gratis' ? 'gratis' : 'calendario'}.jpg`}
                   alt=""
                   width={420}
                   height={594}
