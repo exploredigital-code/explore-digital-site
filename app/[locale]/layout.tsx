@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, getTranslations } from 'next-intl/server'
 import { WhatsAppFloat } from '@/components/ui/WhatsAppFloat'
+import { PixelMeta } from '@/components/PixelMeta'
 import { SITE_URL } from '@/lib/site'
 import { quanta, satoshi, inter } from '@/lib/fonts'
 import '../globals.css'
@@ -59,6 +60,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         <NextIntlClientProvider messages={messages}>
           {children}
           <WhatsAppFloat />
+          <PixelMeta />
         </NextIntlClientProvider>
       </body>
     </html>
