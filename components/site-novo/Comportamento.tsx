@@ -3,6 +3,7 @@
 import { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import { useLocale } from 'next-intl'
+import { rastrear } from '@/lib/pixel'
 
 const WA = 'https://wa.me/+5585991043067?text='
 
@@ -216,6 +217,7 @@ export function Comportamento() {
             return
           }
           if (!r.ok) throw new Error(String(r.status))
+          rastrear('Lead', { conteudo: 'feriados-2027' })
           isca.reset()
           if (aviso) {
             // além do e-mail, o PDF grátis já fica disponível para baixar
